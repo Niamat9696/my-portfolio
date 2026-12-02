@@ -21,6 +21,8 @@ export interface ContactSubmission {
   email: string;
   topic: string;
   message: string;
+  /** Extra link the topic asks for, such as a meeting link. */
+  link?: { label: string; url: string };
 }
 
 interface Web3FormsResponse {
@@ -41,6 +43,7 @@ export async function sendContactMessage(submission: ContactSubmission): Promise
       email: submission.email,
       replyto: submission.email,
       topic: submission.topic,
+      ...(submission.link ? { [submission.link.label]: submission.link.url } : {}),
       message: submission.message,
     }),
   });

@@ -15,7 +15,11 @@
     {
       "id": "meeting",
       "label": "Schedule a Meeting",
-      "placeholder": "What would you like to discuss? Suggest a few days, times and your time zone…"
+      "placeholder": "What would you like to discuss? Add any context that will help me prepare…",
+      "linkField": {
+        "label": "Meeting Link",
+        "placeholder": "https://meet.google.com/… or https://calendly.com/…"
+      }
     },
     {
       "id": "hiring",

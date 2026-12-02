@@ -45,11 +45,14 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
     const from = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
     const topic = activeTopic?.label ?? "General";
+    const linkUrl = String(data.get("link") ?? "").trim();
+    const link = activeTopic?.linkField && linkUrl ? { label: activeTopic.linkField.label, url: linkUrl } : undefined;
 
     if (!canSendDirectly) {
       if (!personal.email) return;
       const subject = `[${topic}] Portfolio inquiry from ${name}`;
-      const body = `${message}\n\n— ${name} (${from})`;
+      const linkLine = link ? `${link.label}: ${link.url}\n\n` : "";
+      const body = `${linkLine}${message}\n\n— ${name} (${from})`;
       const url = `${toGmailComposeUrl(personal.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.open(url, "_blank", "noopener,noreferrer");
       return;
@@ -57,10 +60,10 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
 
     setStatus("sending");
     try {
-      const sent = await sendContactMessage({ name, email: from, topic, message });
+      const sent = await sendContactMessage({ name, email: from, topic, message, link });
       if (sent) {
         // Clear only the text fields; the topic radios are controlled by state.
-        for (const field of ["name", "email", "message"]) {
+        for (const field of ["name", "email", "message", "link"]) {
           const element = form.elements.namedItem(field);
           if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) element.value = "";
         }
@@ -218,6 +221,21 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
                   <input id="contact-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className={fieldClasses} />
                 </div>
               </div>
+              {activeTopic?.linkField && (
+                <div className="mt-5">
+                  <label htmlFor="contact-link" className={labelClasses}>{activeTopic.linkField.label}</label>
+                  <input
+                    id="contact-link"
+                    name="link"
+                    type="url"
+                    required
+                    inputMode="url"
+                    autoComplete="url"
+                    placeholder={activeTopic.linkField.placeholder}
+                    className={fieldClasses}
+                  />
+                </div>
+              )}
               <div className="mt-5">
                 <label htmlFor="contact-message" className={labelClasses}>Message</label>
                 <textarea id="contact-message" name="message" required rows={6} placeholder={activeTopic?.placeholder ?? "Tell me about your project or opportunity…"} className={`${fieldClasses} resize-y`} />

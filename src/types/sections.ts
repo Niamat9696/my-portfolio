@@ -85,6 +85,11 @@ export interface ContactTopic {
   id: string;
   label: string;
   placeholder: string;
+  /** When set, selecting this topic shows a required URL field (e.g. a meeting link). */
+  linkField?: {
+    label: string;
+    placeholder: string;
+  };
 }
 
 export interface FooterContent {
