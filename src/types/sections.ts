@@ -72,6 +72,19 @@ export interface ContactContent {
   copyEmailLabel: string;
   copiedLabel: string;
   ctaLabel: string;
+  topicsLabel: string;
+  topics: ContactTopic[];
+  sendingLabel: string;
+  successMessage: string;
+  errorMessage: string;
+  formNote: string;
+  fallbackFormNote: string;
+}
+
+export interface ContactTopic {
+  id: string;
+  label: string;
+  placeholder: string;
 }
 
 export interface FooterContent {

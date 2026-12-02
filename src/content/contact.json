@@ -4,5 +4,43 @@
   "description": "Open to full-time opportunities, freelance projects, SaaS development, backend architecture work, AI integrations, and technical collaboration.",
   "copyEmailLabel": "Copy Email",
   "copiedLabel": "Email copied",
-  "ctaLabel": "Start a Conversation"
+  "ctaLabel": "Start a Conversation",
+  "topicsLabel": "What's this about?",
+  "topics": [
+    {
+      "id": "project",
+      "label": "Project Development",
+      "placeholder": "What are you building? Share the scope, stack, timeline and budget if you have them…"
+    },
+    {
+      "id": "meeting",
+      "label": "Schedule a Meeting",
+      "placeholder": "What would you like to discuss? Suggest a few days, times and your time zone…"
+    },
+    {
+      "id": "hiring",
+      "label": "Full-time Role",
+      "placeholder": "Tell me about the role, the team and the company…"
+    },
+    {
+      "id": "freelance",
+      "label": "Freelance / Contract",
+      "placeholder": "Describe the engagement, expected duration and availability needed…"
+    },
+    {
+      "id": "consulting",
+      "label": "Technical Consultation",
+      "placeholder": "What problem are you facing? Architecture, performance, AI integration, code review…"
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "placeholder": "Tell me about your project or opportunity…"
+    }
+  ],
+  "sendingLabel": "Sending…",
+  "successMessage": "Thanks! Your message is on its way. I'll reply soon.",
+  "errorMessage": "Something went wrong sending your message. Please try again or email me directly.",
+  "formNote": "Your message goes straight to my inbox.",
+  "fallbackFormNote": "Sending opens a pre-filled Gmail draft addressed to me."
 }

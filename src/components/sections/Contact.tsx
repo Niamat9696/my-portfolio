@@ -1,12 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Copy, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, CircleAlert, CircleCheck, Copy, LoaderCircle, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Toast } from "@/components/ui/Toast";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
-import { toGmailComposeUrl } from "@/lib/email";
+import { contactFormAccessKey, sendContactMessage, toGmailComposeUrl } from "@/lib/email";
 import type { ContactContent, PersonalInfo, SocialLink } from "@/types";
 
 interface ContactProps {
@@ -17,8 +17,15 @@ interface ContactProps {
 
 const iconMap = { github: GithubIcon, linkedin: LinkedinIcon, mail: Mail } as const;
 
+type SubmitStatus = "idle" | "sending" | "success" | "error";
+
+const canSendDirectly = contactFormAccessKey !== "";
+
 export function Contact({ contact, personal, socialLinks }: ContactProps) {
   const [toastVisible, setToastVisible] = useState(false);
+  const [topicId, setTopicId] = useState(contact.topics[0]?.id ?? "");
+  const [status, setStatus] = useState<SubmitStatus>("idle");
+  const activeTopic = contact.topics.find((topic) => topic.id === topicId);
 
   async function handleCopyEmail() {
     if (!personal.email) return;
@@ -27,19 +34,43 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
     setTimeout(() => setToastVisible(false), 2000);
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!personal.email) return;
-    const data = new FormData(event.currentTarget);
+    if (status === "sending") return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
     // Honeypot: real visitors never see or fill this field.
     if (String(data.get("website") ?? "") !== "") return;
     const name = String(data.get("name") ?? "").trim();
     const from = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
-    const subject = `Portfolio inquiry from ${name}`;
-    const body = `${message}\n\n— ${name} (${from})`;
-    const url = `${toGmailComposeUrl(personal.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
+    const topic = activeTopic?.label ?? "General";
+
+    if (!canSendDirectly) {
+      if (!personal.email) return;
+      const subject = `[${topic}] Portfolio inquiry from ${name}`;
+      const body = `${message}\n\n— ${name} (${from})`;
+      const url = `${toGmailComposeUrl(personal.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      const sent = await sendContactMessage({ name, email: from, topic, message });
+      if (sent) {
+        // Clear only the text fields; the topic radios are controlled by state.
+        for (const field of ["name", "email", "message"]) {
+          const element = form.elements.namedItem(field);
+          if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) element.value = "";
+        }
+        setStatus("success");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   }
 
   const fieldClasses =
@@ -149,6 +180,34 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
               onSubmit={handleSubmit}
               className="gradient-border rounded-2xl bg-background/50 p-5 backdrop-blur-sm sm:p-7"
             >
+              {contact.topics.length > 0 && (
+                <fieldset className="mb-6">
+                  <legend className={labelClasses}>{contact.topicsLabel}</legend>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {contact.topics.map((topic) => (
+                      <label key={topic.id} className="cursor-pointer">
+                        <input
+                          type="radio"
+                          name="topic"
+                          value={topic.id}
+                          checked={topicId === topic.id}
+                          onChange={() => setTopicId(topic.id)}
+                          className="peer sr-only"
+                        />
+                        <span
+                          className={`inline-flex min-h-9 items-center rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background ${
+                            topicId === topic.id
+                              ? "bg-gradient-logo border-white/10 text-white"
+                              : "border-white/10 bg-white/[0.025] text-foreground-secondary hover:border-accent/45 hover:text-foreground"
+                          }`}
+                        >
+                          {topic.label}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-name" className={labelClasses}>Name</label>
@@ -161,7 +220,7 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
               </div>
               <div className="mt-5">
                 <label htmlFor="contact-message" className={labelClasses}>Message</label>
-                <textarea id="contact-message" name="message" required rows={6} placeholder="Tell me about your project or opportunity…" className={`${fieldClasses} resize-y`} />
+                <textarea id="contact-message" name="message" required rows={6} placeholder={activeTopic?.placeholder ?? "Tell me about your project or opportunity…"} className={`${fieldClasses} resize-y`} />
               </div>
               {/* Honeypot field, hidden from people and assistive tech. */}
               <div className="absolute -left-[9999px]" aria-hidden="true">
@@ -170,12 +229,35 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
               </div>
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <p className="max-w-[28ch] text-xs leading-5 text-foreground-secondary/70">
-                  Sending opens a pre-filled Gmail draft addressed to me.
+                  {canSendDirectly ? contact.formNote : contact.fallbackFormNote}
                 </p>
-                <Button type="submit" variant="primary">
-                  {contact.ctaLabel}
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <Button type="submit" variant="primary" disabled={status === "sending"} aria-busy={status === "sending"}>
+                  {status === "sending" ? (
+                    <>
+                      {contact.sendingLabel}
+                      <LoaderCircle className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                    </>
+                  ) : (
+                    <>
+                      {contact.ctaLabel}
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </>
+                  )}
                 </Button>
+              </div>
+              <div role="status" aria-live="polite">
+                {status === "success" && (
+                  <p className="mt-5 flex items-start gap-2 rounded-xl border border-emerald-400/25 bg-emerald-400/[0.06] px-4 py-3 text-sm text-emerald-200">
+                    <CircleCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    {contact.successMessage}
+                  </p>
+                )}
+                {status === "error" && (
+                  <p className="mt-5 flex items-start gap-2 rounded-xl border border-red-400/25 bg-red-400/[0.06] px-4 py-3 text-sm text-red-200">
+                    <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    {contact.errorMessage}
+                  </p>
+                )}
               </div>
             </form>
           </div>
