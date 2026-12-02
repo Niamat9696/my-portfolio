@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FocusEvent, type FormEvent } from "react";
 import { ArrowUpRight, CircleAlert, CircleCheck, Copy, LoaderCircle, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -19,13 +19,87 @@ const iconMap = { github: GithubIcon, linkedin: LinkedinIcon, mail: Mail } as co
 
 type SubmitStatus = "idle" | "sending" | "success" | "error";
 
+type FieldName = "name" | "email" | "link" | "message";
+type FieldErrors = Partial<Record<FieldName, string>>;
+
+/** Order matters: the first invalid field in this order receives focus on submit. */
+const FIELD_ORDER: FieldName[] = ["name", "email", "link", "message"];
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function isValidHttpUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 const canSendDirectly = contactFormAccessKey !== "";
 
 export function Contact({ contact, personal, socialLinks }: ContactProps) {
   const [toastVisible, setToastVisible] = useState(false);
   const [topicId, setTopicId] = useState(contact.topics[0]?.id ?? "");
   const [status, setStatus] = useState<SubmitStatus>("idle");
+  const [errors, setErrors] = useState<FieldErrors>({});
   const activeTopic = contact.topics.find((topic) => topic.id === topicId);
+  const messages = contact.validation;
+
+  function validateField(field: FieldName, rawValue: string): string | undefined {
+    const value = rawValue.trim();
+    switch (field) {
+      case "name":
+        return value ? undefined : messages.nameRequired;
+      case "email":
+        if (!value) return messages.emailRequired;
+        return EMAIL_PATTERN.test(value) ? undefined : messages.emailInvalid;
+      case "link":
+        if (!activeTopic?.linkField) return undefined;
+        if (!value) return messages.linkRequired;
+        return isValidHttpUrl(value) ? undefined : messages.linkInvalid;
+      case "message":
+        return value ? undefined : messages.messageRequired;
+    }
+  }
+
+  function updateFieldError(field: FieldName, value: string) {
+    setErrors((current) => ({ ...current, [field]: validateField(field, value) }));
+  }
+
+  /** Re-check on blur once the visitor has typed something, so tabbing through doesn't flag fields. */
+  function handleFieldBlur(event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    const field = event.currentTarget.name as FieldName;
+    if (event.currentTarget.value.trim() || errors[field]) updateFieldError(field, event.currentTarget.value);
+  }
+
+  /** Clear an error as soon as the visitor fixes it. */
+  function handleFieldChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    const field = event.currentTarget.name as FieldName;
+    if (errors[field]) updateFieldError(field, event.currentTarget.value);
+  }
+
+  function errorProps(field: FieldName) {
+    const error = errors[field];
+    return {
+      "aria-invalid": error ? true : undefined,
+      "aria-describedby": error ? `contact-${field}-error` : undefined,
+      onBlur: handleFieldBlur,
+      onChange: handleFieldChange,
+      className: `${fieldClasses} ${error ? "border-red-400/60 focus:border-red-400/70 focus:ring-red-400/25" : ""}`,
+    };
+  }
+
+  function renderError(field: FieldName) {
+    const error = errors[field];
+    if (!error) return null;
+    return (
+      <p id={`contact-${field}-error`} className="mt-2 flex items-start gap-1.5 text-xs leading-5 text-red-300">
+        <CircleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        {error}
+      </p>
+    );
+  }
 
   async function handleCopyEmail() {
     if (!personal.email) return;
@@ -47,6 +121,17 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
     const topic = activeTopic?.label ?? "General";
     const linkUrl = String(data.get("link") ?? "").trim();
     const link = activeTopic?.linkField && linkUrl ? { label: activeTopic.linkField.label, url: linkUrl } : undefined;
+
+    const values: Record<FieldName, string> = { name, email: from, link: linkUrl, message };
+    const nextErrors: FieldErrors = {};
+    for (const field of FIELD_ORDER) nextErrors[field] = validateField(field, values[field]);
+    setErrors(nextErrors);
+    const firstInvalid = FIELD_ORDER.find((field) => nextErrors[field]);
+    if (firstInvalid) {
+      const element = form.elements.namedItem(firstInvalid);
+      if (element instanceof HTMLElement) element.focus();
+      return;
+    }
 
     if (!canSendDirectly) {
       if (!personal.email) return;
@@ -79,6 +164,9 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
   const fieldClasses =
     "mt-2 w-full rounded-xl border border-white/10 bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-foreground-secondary/50 transition-colors duration-200 focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/25";
   const labelClasses = "font-mono text-[11px] uppercase tracking-[0.14em] text-foreground-secondary";
+  const requiredMark = (
+    <span className="ml-0.5 text-red-300" aria-hidden="true">*</span>
+  );
 
   interface InfoItem {
     key: string;
@@ -181,6 +269,7 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
 
             <form
               onSubmit={handleSubmit}
+              noValidate
               className="gradient-border rounded-2xl bg-background/50 p-5 backdrop-blur-sm sm:p-7"
             >
               {contact.topics.length > 0 && (
@@ -194,7 +283,10 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
                           name="topic"
                           value={topic.id}
                           checked={topicId === topic.id}
-                          onChange={() => setTopicId(topic.id)}
+                          onChange={() => {
+                            setTopicId(topic.id);
+                            setErrors((current) => ({ ...current, link: undefined }));
+                          }}
                           className="peer sr-only"
                         />
                         <span
@@ -213,17 +305,19 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
               )}
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="contact-name" className={labelClasses}>Name</label>
-                  <input id="contact-name" name="name" type="text" required autoComplete="name" placeholder="Your name" className={fieldClasses} />
+                  <label htmlFor="contact-name" className={labelClasses}>Name{requiredMark}</label>
+                  <input id="contact-name" name="name" type="text" required autoComplete="name" placeholder="Your name" {...errorProps("name")} />
+                  {renderError("name")}
                 </div>
                 <div>
-                  <label htmlFor="contact-email" className={labelClasses}>Email</label>
-                  <input id="contact-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className={fieldClasses} />
+                  <label htmlFor="contact-email" className={labelClasses}>Email{requiredMark}</label>
+                  <input id="contact-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" {...errorProps("email")} />
+                  {renderError("email")}
                 </div>
               </div>
               {activeTopic?.linkField && (
                 <div className="mt-5">
-                  <label htmlFor="contact-link" className={labelClasses}>{activeTopic.linkField.label}</label>
+                  <label htmlFor="contact-link" className={labelClasses}>{activeTopic.linkField.label}{requiredMark}</label>
                   <input
                     id="contact-link"
                     name="link"
@@ -232,13 +326,15 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
                     inputMode="url"
                     autoComplete="url"
                     placeholder={activeTopic.linkField.placeholder}
-                    className={fieldClasses}
+                    {...errorProps("link")}
                   />
+                  {renderError("link")}
                 </div>
               )}
               <div className="mt-5">
-                <label htmlFor="contact-message" className={labelClasses}>Message</label>
-                <textarea id="contact-message" name="message" required rows={6} placeholder={activeTopic?.placeholder ?? "Tell me about your project or opportunity…"} className={`${fieldClasses} resize-y`} />
+                <label htmlFor="contact-message" className={labelClasses}>Message{requiredMark}</label>
+                <textarea id="contact-message" name="message" required rows={6} placeholder={activeTopic?.placeholder ?? "Tell me about your project or opportunity…"} {...errorProps("message")} className={`${errorProps("message").className} resize-y`} />
+                {renderError("message")}
               </div>
               {/* Honeypot field, hidden from people and assistive tech. */}
               <div className="absolute -left-[9999px]" aria-hidden="true">

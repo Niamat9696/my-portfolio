@@ -79,6 +79,16 @@ export interface ContactContent {
   errorMessage: string;
   formNote: string;
   fallbackFormNote: string;
+  validation: ContactValidationMessages;
+}
+
+export interface ContactValidationMessages {
+  nameRequired: string;
+  emailRequired: string;
+  emailInvalid: string;
+  linkRequired: string;
+  linkInvalid: string;
+  messageRequired: string;
 }
 
 export interface ContactTopic {

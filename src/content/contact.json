@@ -46,5 +46,13 @@
   "successMessage": "Thanks! Your message is on its way. I'll reply soon.",
   "errorMessage": "Something went wrong sending your message. Please try again or email me directly.",
   "formNote": "Your message goes straight to my inbox.",
-  "fallbackFormNote": "Sending opens a pre-filled Gmail draft addressed to me."
+  "fallbackFormNote": "Sending opens a pre-filled Gmail draft addressed to me.",
+  "validation": {
+    "nameRequired": "Please enter your name.",
+    "emailRequired": "Please enter your email address.",
+    "emailInvalid": "Please enter a valid email address, like you@example.com.",
+    "linkRequired": "Please add the meeting link.",
+    "linkInvalid": "Please enter a valid link starting with https://.",
+    "messageRequired": "Please enter a message."
+  }
 }
