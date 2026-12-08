@@ -12,6 +12,8 @@
   "roleLabel": "Role",
   "presentLabel": "Present",
   "overviewLabel": "Overview",
+  "webScreensLabel": "Web Dashboards",
+  "mobileScreensLabel": "Mobile App",
   "problemLabel": "Problem",
   "myRoleLabel": "My Role",
   "architectureLabel": "Architecture / Approach",

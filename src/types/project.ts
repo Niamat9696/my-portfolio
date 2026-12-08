@@ -17,7 +17,12 @@ export interface Project {
   role: string | null;
   /** Hero/card image. `null` falls back to an abstract technical placeholder. */
   image: ProjectImage | null;
+  /** Landscape web/dashboard screenshots (16:10 recommended). */
   images: ProjectImage[];
+  /** Portrait mobile app screens, shown at their natural ratio. */
+  mobileImages: ProjectImage[];
+  /** Index into `mobileImages` used as the phone preview on the project card. */
+  mobileCoverIndex?: number;
   technologies: string[];
   problem: string | null;
   solution: string | null;

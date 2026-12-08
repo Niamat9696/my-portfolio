@@ -254,6 +254,11 @@ export default async function ProjectCaseStudyPage({
           </div>
         </figure>
 
+        {gallery.length > 1 && project.mobileImages.length > 0 && (
+          <p className="mt-10 font-mono text-[10px] uppercase tracking-[0.18em] text-gradient-logo">
+            {uiLabels.webScreensLabel}
+          </p>
+        )}
         {gallery.length > 1 && (
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {gallery.slice(1).map((image) => (
@@ -272,6 +277,33 @@ export default async function ProjectCaseStudyPage({
               </div>
             ))}
           </div>
+        )}
+
+        {project.mobileImages.length > 0 && (
+          <section aria-label={uiLabels.mobileScreensLabel} className="mt-10">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gradient-logo">
+              {uiLabels.mobileScreensLabel}
+            </p>
+            {/* Portrait screens share one height; widths follow each image's own ratio. */}
+            <ul className="-mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:px-0">
+              {project.mobileImages.map((image) => (
+                <li
+                  key={image.src}
+                  className="shrink-0 snap-start overflow-hidden rounded-[1.25rem] border border-white/10 bg-background-secondary"
+                >
+                  <Image
+                    src={withBasePath(image.src)}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    sizes="240px"
+                    className="h-[360px] w-auto sm:h-[440px]"
+                    loading="lazy"
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         <div className="mt-16 grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14 xl:gap-20">

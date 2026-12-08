@@ -17,10 +17,13 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, reverse, index, uiLabels }: ProjectCardProps) {
-  const media = (
+  const mobileCover =
+    project.mobileImages[project.mobileCoverIndex ?? 0] ?? project.mobileImages[0] ?? null;
+
+  const browser = (
     <div
       className={`overflow-hidden rounded-2xl border border-white/10 bg-background-secondary transition-all duration-300 group-hover:-translate-y-1 group-hover:border-primary/35 group-hover:shadow-[0_28px_70px_-35px_rgba(59,130,246,0.55)] ${
-        reverse ? "lg:order-2" : "lg:order-1"
+        mobileCover ? (reverse ? "ml-[14%]" : "mr-[14%]") : ""
       }`}
     >
       <div className="flex items-center gap-3 border-b border-white/8 bg-white/[0.03] px-4 py-2.5" aria-hidden="true">
@@ -46,6 +49,31 @@ export function ProjectCard({ project, reverse, index, uiLabels }: ProjectCardPr
         <ProjectImagePlaceholder title={project.title} />
       )}
       </div>
+    </div>
+  );
+
+  // Landscape web screenshot with a portrait mobile screen overlapping its
+  // corner. Each keeps its own aspect ratio; the phone is sized by width and
+  // its height follows from the source image dimensions.
+  const media = (
+    <div className={`relative ${mobileCover ? "pb-8 sm:pb-10" : ""} ${reverse ? "lg:order-2" : "lg:order-1"}`}>
+      {browser}
+      {mobileCover && (
+        <div
+          className={`absolute bottom-0 w-[26%] max-w-[180px] overflow-hidden rounded-[1.1rem] border border-white/15 bg-background-secondary shadow-[0_24px_60px_-20px_rgba(0,0,0,0.75)] transition-transform duration-500 group-hover:-translate-y-2 ${
+            reverse ? "left-0" : "right-0"
+          }`}
+          style={{ aspectRatio: `${mobileCover.width} / ${mobileCover.height}` }}
+        >
+          <Image
+            src={withBasePath(mobileCover.src)}
+            alt={mobileCover.alt}
+            fill
+            sizes="(min-width: 1024px) 180px, 26vw"
+            className="object-cover"
+          />
+        </div>
+      )}
     </div>
   );
 

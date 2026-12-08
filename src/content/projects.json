@@ -16,6 +16,7 @@
         "height": 906
       },
       "images": [],
+      "mobileImages": [],
       "technologies": ["Next.js", "Node.js", "Tailwind CSS","SMTP"],
       "problem": "Sports performance, health, scouting, and recruiting information is often fragmented across different systems, making it difficult for athletes and organizations to understand the complete picture. The frontend needed to communicate a sophisticated AI-driven product clearly while supporting multiple audiences, content-rich pages, and a strong sports-focused visual identity.",
       "solution": "I developed a responsive, visually engaging frontend that organizes the platform’s complex capabilities into easily understandable sections and user journeys. I created reusable interface components, structured navigation, interactive content areas, responsive layouts, and prominent calls to action while maintaining a consistent brand experience across the website.",
@@ -42,6 +43,7 @@
         "height": 648
       },
       "images": [],
+      "mobileImages": [],
       "technologies": ["Laravel","Vanilla JavaScript","React","Blade Components","Tailwind CSS", "MySQL"],
       "problem": "Creating a polished resume can be time-consuming and technically challenging, particularly for job seekers without design experience. Users needed a straightforward platform where they could discover suitable templates, enter their professional information, and produce a well-structured resume without working with complicated document-design software.",
       "solution": "I developed an intuitive and responsive frontend that guides users from template discovery to resume completion. The experience combines categorized template browsing, clear navigation, structured data-entry interfaces, responsive layouts, and print-ready presentation to make resume creation approachable for users with different levels of technical experience.",
@@ -68,6 +70,7 @@
         "height": 917
       },
       "images": [],
+      "mobileImages": [],
       "technologies": ["Node.js", "Next.js","Tailwind CSS", "JWT","Stripe","MongoDB"],
       "problem": "Businesses often struggle to understand the scope, pricing, and technical differences between digital service packages. Vitasoftware required a frontend capable of presenting several service categories, subscription plans, detailed feature comparisons, FAQs, and consultation options without overwhelming potential customers.",
       "solution": "I developed a responsive and conversion-oriented frontend that organizes complex service information into an intuitive experience. Interactive service selection, structured pricing cards, detailed comparison tables, contextual FAQs, and prominent calls to action help customers identify the package that best matches their requirements.",
@@ -95,6 +98,7 @@
         "height": 864
       },
       "images": [],
+      "mobileImages": [],
       "technologies": ["Node.js","Next.js","JWT","Tailwind CSS","Web3.js","Blockchain","MongoDB"],
       "problem": "Cryptocurrency projects frequently present complex token mechanics, smart-contract information, wallet activity, and risk factors that can be difficult for nontechnical users to understand. The project needed a frontend that could capture attention while communicating its purpose, token model, transparency commitments, and associated risks clearly and responsibly.",
       "solution": "I developed a responsive, content-focused frontend that organizes technical and project information into an approachable user journey. Clear navigation, structured tokenomics, prominent calls to action, readable documentation, contract references, wallet information, and risk disclosures help visitors understand the project and independently verify its public blockchain data.",
@@ -121,6 +125,7 @@
         "height": 915
       },
       "images": [],
+      "mobileImages": [],
       "technologies": ["Web3.js","Node.js","React","MongoDB","Tailwind CSS","AWS S3","VPS","Nginx"],
       "problem": "Decentralized exchanges can be difficult for new users because they combine unfamiliar wallet interactions, token selection, exchange values, and blockchain transaction states. Mettaswap required a frontend that could simplify this technical workflow while preserving the speed, transparency, and control expected from a decentralized application.",
       "solution": "I developed a responsive and interaction-focused frontend that transforms the token-swapping process into a clear sequence of actions. The interface organizes token selection, amount entry, exchange information, wallet-related actions, validation feedback, and transaction states into a cohesive experience designed for both desktop and mobile users.",
@@ -147,6 +152,16 @@
         "height": 768
       },
       "images": [],
+      "mobileImages": [
+        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-1.webp", "alt": "Delivery Fleet driver app splash screen", "width": 330, "height": 592},
+        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-2.webp", "alt": "Delivery Fleet driver app sign-in screen", "width": 330, "height": 592},
+        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-3.webp", "alt": "Delivery Fleet driver requests dashboard with leave balance", "width": 330, "height": 592},
+        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-4.webp", "alt": "Delivery Fleet driver request categories including maintenance, fuel and leave", "width": 330, "height": 592},
+        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-5.webp", "alt": "Delivery Fleet maintenance request form with document upload", "width": 330, "height": 592},
+        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-6.webp", "alt": "Delivery Fleet language selection for English and Arabic", "width": 330, "height": 592},
+        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-7.webp", "alt": "Delivery Fleet driver profile screen", "width": 330, "height": 592}
+      ],
+      "mobileCoverIndex": 2,
       "technologies": ["NestJS","React","Tailwind CSS","PostgreSQL","Push Notifications","JWT"],
       "problem": "Delivery fleet companies often manage drivers, vehicles, customer contracts, assignments, orders, and financial records through disconnected tools or manual processes. This makes it difficult to control data access, monitor daily operations, track profitability, and ensure that users only access the information and screens relevant to their responsibilities.",
       "solution": "I developed a centralized and responsive administration dashboard that allows fleet companies to manage their operational data from one place. The system supports role-based access control, permission-based navigation, company and branch-level data isolation, customer contract management, car-driver pairing, customer assignments, and real-time operational summaries. Each super administrator can access only their own company’s data, while other users see only the modules and actions permitted by their assigned roles.",

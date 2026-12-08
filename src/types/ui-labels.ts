@@ -12,6 +12,8 @@ export interface UiLabels {
   roleLabel: string;
   presentLabel: string;
   overviewLabel: string;
+  webScreensLabel: string;
+  mobileScreensLabel: string;
   problemLabel: string;
   myRoleLabel: string;
   architectureLabel: string;
