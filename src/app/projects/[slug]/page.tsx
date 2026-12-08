@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Layers3, MoveUpRight } from "lucide-react";
 import { CaseStudyNav } from "@/components/projects/CaseStudyNav";
 import { ArchitectureDiagram } from "@/components/projects/ArchitectureDiagram";
+import { ImageSlider } from "@/components/projects/ImageSlider";
 import { ProjectImagePlaceholder } from "@/components/projects/ProjectImagePlaceholder";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import { Button } from "@/components/ui/Button";
@@ -118,6 +118,11 @@ export default async function ProjectCaseStudyPage({
   const previousProject = projectIndex > 0 ? projects[projectIndex - 1] : null;
   const nextProject = projectIndex < projects.length - 1 ? projects[projectIndex + 1] : null;
   const gallery = project.images.length > 0 ? project.images : project.image ? [project.image] : [];
+  const sliderLabels = {
+    previous: uiLabels.previousSlideLabel,
+    next: uiLabels.nextSlideLabel,
+    goTo: uiLabels.goToSlideLabel,
+  };
 
   const sections = [
     project.description && { id: "overview", label: uiLabels.overviewLabel },
@@ -238,71 +243,32 @@ export default async function ProjectCaseStudyPage({
             <span className="h-2 w-2 rounded-full bg-white/10" />
             <span className="ml-3 h-1.5 w-20 rounded-full bg-white/7" />
           </div>
-          <div className="relative aspect-16/10">
-            {gallery.length > 0 ? (
-              <Image
-                src={withBasePath(gallery[0].src)}
-                alt={gallery[0].alt}
-                fill
-                sizes="(min-width: 1280px) 1216px, (min-width: 768px) calc(100vw - 56px), calc(100vw - 40px)"
-                className="object-contain"
-                priority
-              />
-            ) : (
+          {gallery.length > 0 ? (
+            <ImageSlider
+              images={gallery}
+              variant="web"
+              label={uiLabels.webScreensLabel}
+              labels={sliderLabels}
+              priority
+            />
+          ) : (
+            <div className="relative aspect-16/10">
               <ProjectImagePlaceholder title={project.title} />
-            )}
-          </div>
+            </div>
+          )}
         </figure>
 
-        {gallery.length > 1 && project.mobileImages.length > 0 && (
-          <p className="mt-10 font-mono text-[10px] uppercase tracking-[0.18em] text-gradient-logo">
-            {uiLabels.webScreensLabel}
-          </p>
-        )}
-        {gallery.length > 1 && (
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {gallery.slice(1).map((image) => (
-              <div
-                key={image.src}
-                className="relative aspect-16/10 overflow-hidden rounded-xl border border-white/8 bg-background-secondary"
-              >
-                <Image
-                  src={withBasePath(image.src)}
-                  alt={image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-contain transition-transform duration-300 hover:scale-[1.02]"
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
-        )}
-
         {project.mobileImages.length > 0 && (
-          <section aria-label={uiLabels.mobileScreensLabel} className="mt-10">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gradient-logo">
+          <section className="mt-10">
+            <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-gradient-logo">
               {uiLabels.mobileScreensLabel}
             </p>
-            {/* Portrait screens share one height; widths follow each image's own ratio. */}
-            <ul className="-mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:px-0">
-              {project.mobileImages.map((image) => (
-                <li
-                  key={image.src}
-                  className="shrink-0 snap-start overflow-hidden rounded-[1.25rem] border border-white/10 bg-background-secondary"
-                >
-                  <Image
-                    src={withBasePath(image.src)}
-                    alt={image.alt}
-                    width={image.width}
-                    height={image.height}
-                    sizes="240px"
-                    className="h-[360px] w-auto sm:h-[440px]"
-                    loading="lazy"
-                  />
-                </li>
-              ))}
-            </ul>
+            <ImageSlider
+              images={project.mobileImages}
+              variant="mobile"
+              label={uiLabels.mobileScreensLabel}
+              labels={sliderLabels}
+            />
           </section>
         )}
 

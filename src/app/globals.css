@@ -346,3 +346,11 @@ html {
 .gradient-border:focus-within::before {
   opacity: 0.9;
 }
+
+/* Hide the native scrollbar on swipeable sliders; arrows and dots replace it. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -14,6 +14,9 @@ export interface UiLabels {
   overviewLabel: string;
   webScreensLabel: string;
   mobileScreensLabel: string;
+  previousSlideLabel: string;
+  nextSlideLabel: string;
+  goToSlideLabel: string;
   problemLabel: string;
   myRoleLabel: string;
   architectureLabel: string;
