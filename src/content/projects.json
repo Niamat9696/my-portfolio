@@ -3,6 +3,320 @@
   "heading": "Products I've helped bring to life.",
   "items": [
     {
+      "slug": "amirni",
+      "title": "Amirni",
+      "category": "Marketplace & Logistics",
+      "shortDescription": "A lifestyle and services platform for Kuwait that connects customers, vendors, logistics companies and drivers through mobile apps and dedicated web dashboards.",
+      "description": "Amirni brings product and service shopping, shipment booking and delivery together in one platform. Customers browse products and services, book single or multi-stop deliveries and track orders; drivers manage shifts, deliveries and earnings; vendors, logistics companies and platform administrators each work from their own web dashboard.",
+      "role": null,
+      "image": {"src": "/projects-imgs/amirni/web/admin-dashboard.webp", "alt": "Amirni super admin dashboard with orders, revenue and live driver stats", "width": 1150, "height": 719},
+      "images": [
+        {"src": "/projects-imgs/amirni/web/admin-dashboard.webp", "alt": "Amirni super admin dashboard with orders, revenue and live driver stats", "width": 1150, "height": 719},
+        {"src": "/projects-imgs/amirni/web/admin-orders.webp", "alt": "Amirni admin order management with revenue and status summary", "width": 1150, "height": 719},
+        {"src": "/projects-imgs/amirni/web/admin-tracking.webp", "alt": "Amirni live driver tracking map with active deliveries", "width": 1150, "height": 719},
+        {"src": "/projects-imgs/amirni/web/vendor-products.webp", "alt": "Amirni vendor dashboard product inventory with stock levels", "width": 1150, "height": 719},
+        {"src": "/projects-imgs/amirni/web/logistics-dashboard.webp", "alt": "Amirni logistics operations dashboard with fleet status and performance", "width": 1150, "height": 719},
+        {"src": "/projects-imgs/amirni/web/logistics-shifts.webp", "alt": "Amirni logistics shift scheduling by geofence zone", "width": 1150, "height": 719}
+      ],
+      "mobileImages": [
+        {
+          "src": "/projects-imgs/amirni/mobile/screen-1.webp",
+          "alt": "Amirni app splash screen",
+          "width": 660,
+          "height": 1434
+        },
+        {
+          "src": "/projects-imgs/amirni/mobile/screen-2.webp",
+          "alt": "Amirni customer home with products, services and categories",
+          "width": 660,
+          "height": 1434
+        },
+        {
+          "src": "/projects-imgs/amirni/mobile/screen-3.webp",
+          "alt": "Amirni shipment booking with sender and pickup details",
+          "width": 660,
+          "height": 1434
+        },
+        {
+          "src": "/projects-imgs/amirni/mobile/screen-4.webp",
+          "alt": "Amirni order tracking with order statuses",
+          "width": 660,
+          "height": 1434
+        },
+        {
+          "src": "/projects-imgs/amirni/mobile/screen-5.webp",
+          "alt": "Amirni marketplace with product categories and featured stores",
+          "width": 660,
+          "height": 1434
+        },
+        {
+          "src": "/projects-imgs/amirni/mobile/screen-6.webp",
+          "alt": "Amirni customer profile and account settings",
+          "width": 660,
+          "height": 1434
+        },
+        {
+          "src": "/projects-imgs/amirni/mobile/screen-7.webp",
+          "alt": "Amirni driver home with shift attendance and delivery status",
+          "width": 272,
+          "height": 592
+        },
+        {
+          "src": "/projects-imgs/amirni/mobile/screen-8.webp",
+          "alt": "Amirni driver delivery list",
+          "width": 660,
+          "height": 1434
+        },
+        {
+          "src": "/projects-imgs/amirni/mobile/screen-9.webp",
+          "alt": "Amirni driver daily records",
+          "width": 660,
+          "height": 1434
+        },
+        {
+          "src": "/projects-imgs/amirni/mobile/screen-10.webp",
+          "alt": "Amirni driver earnings and balance",
+          "width": 660,
+          "height": 1434
+        },
+        {
+          "src": "/projects-imgs/amirni/mobile/screen-11.webp",
+          "alt": "Amirni driver profile and settings",
+          "width": 660,
+          "height": 1434
+        }
+      ],
+      "mobileCoverIndex": 1,
+      "technologies": [],
+      "problem": null,
+      "solution": null,
+      "architecture": null,
+      "keyFeatures": [
+        "Customer app for products, services, featured stores and offers",
+        "Shipment booking for small, large and towing deliveries with single or multi-stop routes",
+        "Order tracking with pending, confirmed, preparing and ready states",
+        "Driver app with shift attendance, delivery records and earnings",
+        "Vendor dashboard for orders, products, services and bookings",
+        "Logistics dashboard for live dispatch, drivers, vehicles and zones",
+        "Super admin panel overseeing vendors, logistics companies and drivers"
+      ],
+      "challenges": [],
+      "results": null,
+      "liveUrl": null,
+      "githubUrl": null,
+      "status": null,
+      "featured": true
+    },
+    {
+      "slug": "asas",
+      "title": "Asas",
+      "category": "Construction & Real Estate",
+      "shortDescription": "A home-building platform for Kuwait that brings plans, engineering professionals and building materials together, from first plan to final finish.",
+      "description": "Asas helps homeowners in Kuwait plan and manage a construction project in one place. Users upload plans and documents, compare offers from engineering companies, request site visits, chat with professionals, order materials and track project spending. Companies and administrators manage their work from separate web panels.",
+      "role": null,
+      "image": {"src": "/projects-imgs/asas/web/admin-dashboard.webp", "alt": "Asas admin dashboard with revenue, users, projects and subscriptions", "width": 1150, "height": 719},
+      "images": [
+        {"src": "/projects-imgs/asas/web/admin-dashboard.webp", "alt": "Asas admin dashboard with revenue, users, projects and subscriptions", "width": 1150, "height": 719},
+        {"src": "/projects-imgs/asas/web/company-orders.webp", "alt": "Asas company panel order management", "width": 1150, "height": 719},
+        {"src": "/projects-imgs/asas/web/company-products.webp", "alt": "Asas company panel product management with stock and status", "width": 1150, "height": 719}
+      ],
+      "mobileImages": [
+        {
+          "src": "/projects-imgs/asas/mobile/screen-1.webp",
+          "alt": "Asas app splash screen",
+          "width": 566,
+          "height": 1014
+        },
+        {
+          "src": "/projects-imgs/asas/mobile/screen-2.webp",
+          "alt": "Asas onboarding: engineering needs in one app",
+          "width": 566,
+          "height": 1014
+        },
+        {
+          "src": "/projects-imgs/asas/mobile/screen-3.webp",
+          "alt": "Asas onboarding: compare offers and request site visits",
+          "width": 566,
+          "height": 1014
+        },
+        {
+          "src": "/projects-imgs/asas/mobile/screen-4.webp",
+          "alt": "Asas onboarding: order materials and track steps",
+          "width": 566,
+          "height": 1014
+        },
+        {
+          "src": "/projects-imgs/asas/mobile/screen-5.webp",
+          "alt": "Asas home with construction cost estimate and categories",
+          "width": 566,
+          "height": 1014
+        },
+        {
+          "src": "/projects-imgs/asas/mobile/screen-6.webp",
+          "alt": "Asas company profile with price request",
+          "width": 330,
+          "height": 592
+        },
+        {
+          "src": "/projects-imgs/asas/mobile/screen-7.webp",
+          "alt": "Asas project finance and spending tracker",
+          "width": 330,
+          "height": 592
+        },
+        {
+          "src": "/projects-imgs/asas/mobile/screen-8.webp",
+          "alt": "Asas download the app screen",
+          "width": 566,
+          "height": 1014
+        },
+        {
+          "src": "/projects-imgs/asas/mobile/screen-9.webp",
+          "alt": "Asas brand screen",
+          "width": 566,
+          "height": 1014
+        }
+      ],
+      "mobileCoverIndex": 4,
+      "technologies": [],
+      "problem": null,
+      "solution": null,
+      "architecture": null,
+      "keyFeatures": [
+        "Plan and document uploads shared with professionals",
+        "Offer comparison, negotiation and site visit requests",
+        "Direct chat with engineering companies",
+        "Materials marketplace with order tracking",
+        "Home construction budget calculator",
+        "Spending and transaction tracking per project",
+        "Company panel and platform admin panel with English and Arabic support"
+      ],
+      "challenges": [],
+      "results": null,
+      "liveUrl": "https://asasapp.net/",
+      "githubUrl": null,
+      "status": null,
+      "featured": true
+    },
+    {
+      "slug": "cube",
+      "title": "Cube",
+      "category": "Education",
+      "shortDescription": "A bilingual learning platform where students discover subjects by grade, buy video courses and learn from teachers, with dedicated teacher and admin dashboards.",
+      "description": "Cube is an English and Arabic e-learning platform. Students browse subjects by grade, preview and purchase courses, watch video lessons and review instructors. Teachers manage their courses from a teacher dashboard, and administrators run the platform from an admin panel.",
+      "role": null,
+      "image": {"src": "/projects-imgs/cube/web/admin-overview.webp", "alt": "Cube admin overview with students, revenue trend and purchase growth charts", "width": 1150, "height": 719},
+      "images": [
+        {"src": "/projects-imgs/cube/web/admin-overview.webp", "alt": "Cube admin overview with students, revenue trend and purchase growth charts", "width": 1150, "height": 719},
+        {"src": "/projects-imgs/cube/web/admin-playlists.webp", "alt": "Cube admin course playlist management by grade and category", "width": 1150, "height": 719},
+        {"src": "/projects-imgs/cube/web/teacher-overview.webp", "alt": "Cube teacher dashboard overview", "width": 1150, "height": 719}
+      ],
+      "mobileImages": [
+        {
+          "src": "/projects-imgs/cube/mobile/screen-1.webp",
+          "alt": "Cube language selection screen",
+          "width": 566,
+          "height": 1014
+        },
+        {
+          "src": "/projects-imgs/cube/mobile/screen-2.webp",
+          "alt": "Cube student home with subject discovery and popular courses",
+          "width": 279,
+          "height": 592
+        },
+        {
+          "src": "/projects-imgs/cube/mobile/screen-3.webp",
+          "alt": "Cube course page with video preview and curriculum",
+          "width": 330,
+          "height": 592
+        },
+        {
+          "src": "/projects-imgs/cube/mobile/screen-4.webp",
+          "alt": "Cube secure checkout screen",
+          "width": 330,
+          "height": 592
+        },
+        {
+          "src": "/projects-imgs/cube/mobile/screen-5.webp",
+          "alt": "Cube teacher profile with stats",
+          "width": 279,
+          "height": 592
+        },
+        {
+          "src": "/projects-imgs/cube/mobile/screen-6.webp",
+          "alt": "Cube grade curriculum subjects",
+          "width": 330,
+          "height": 592
+        },
+        {
+          "src": "/projects-imgs/cube/mobile/screen-7.webp",
+          "alt": "Cube course rating and review sheet",
+          "width": 279,
+          "height": 592
+        },
+        {
+          "src": "/projects-imgs/cube/mobile/screen-8.webp",
+          "alt": "Cube download the app screen",
+          "width": 330,
+          "height": 592
+        }
+      ],
+      "mobileCoverIndex": 1,
+      "technologies": [],
+      "problem": null,
+      "solution": null,
+      "architecture": null,
+      "keyFeatures": [
+        "English and Arabic interface selection",
+        "Subject discovery by grade and curriculum",
+        "Video course pages with curriculum outline and preview",
+        "Secure course checkout with MyFatoorah",
+        "Teacher profiles with ratings, courses and students",
+        "Course rating and reviews",
+        "Teacher dashboard and admin panel"
+      ],
+      "challenges": [],
+      "results": null,
+      "liveUrl": null,
+      "githubUrl": null,
+      "status": null,
+      "featured": true
+    },
+    {
+      "slug": "delivery-fleet-system",
+      "title": "Delivery Fleet",
+      "category": "Fleet Management ERP",
+      "shortDescription": "A secure multi-tenant delivery fleet management system for managing vehicles, drivers, customer contracts, assignments, orders, expenses, and operational performance.",
+      "description": "Delivery Fleet is a multi-tenant fleet management platform designed for companies providing delivery services to hotels and restaurants. I developed the frontend dashboard for managing the complete operational workflow, including drivers, vehicles, customer contracts, car-driver assignments, orders, employees, expenses, revenue, maintenance, mileage, and accidents. The system provides each authorized user with a focused experience based on their assigned company, branch, role, and permissions.",
+      "role": "Full-Stack Developer",
+      "image": {"src": "/projects-imgs/delivery-fleet-system/web/dashboard.webp", "alt": "Delivery Fleet dashboard with drivers, customers, contracts and pending requests", "width": 1536, "height": 960},
+      "images": [
+        {"src": "/projects-imgs/delivery-fleet-system/web/dashboard.webp", "alt": "Delivery Fleet dashboard with drivers, customers, contracts and pending requests", "width": 1536, "height": 960},
+        {"src": "/projects-imgs/delivery-fleet-system/web/reports.webp", "alt": "Delivery Fleet reports and analytics with fleet availability and maintenance frequency", "width": 1536, "height": 960},
+        {"src": "/projects-imgs/delivery-fleet-system/web/maintenance.webp", "alt": "Delivery Fleet maintenance records by vehicle, type, cost and status", "width": 1536, "height": 960}
+      ],
+      "mobileImages": [
+        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-1.webp", "alt": "Delivery Fleet driver app splash screen", "width": 330, "height": 592},
+        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-2.webp", "alt": "Delivery Fleet driver app sign-in screen", "width": 330, "height": 592},
+        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-3.webp", "alt": "Delivery Fleet driver requests dashboard with leave balance", "width": 330, "height": 592},
+        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-4.webp", "alt": "Delivery Fleet driver request categories including maintenance, fuel and leave", "width": 330, "height": 592},
+        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-5.webp", "alt": "Delivery Fleet maintenance request form with document upload", "width": 330, "height": 592},
+        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-6.webp", "alt": "Delivery Fleet language selection for English and Arabic", "width": 330, "height": 592},
+        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-7.webp", "alt": "Delivery Fleet driver profile screen", "width": 330, "height": 592}
+      ],
+      "mobileCoverIndex": 2,
+      "technologies": ["NestJS","React","Tailwind CSS","PostgreSQL","Push Notifications","JWT"],
+      "problem": "Delivery fleet companies often manage drivers, vehicles, customer contracts, assignments, orders, and financial records through disconnected tools or manual processes. This makes it difficult to control data access, monitor daily operations, track profitability, and ensure that users only access the information and screens relevant to their responsibilities.",
+      "solution": "I developed a centralized and responsive administration dashboard that allows fleet companies to manage their operational data from one place. The system supports role-based access control, permission-based navigation, company and branch-level data isolation, customer contract management, car-driver pairing, customer assignments, and real-time operational summaries. Each super administrator can access only their own company’s data, while other users see only the modules and actions permitted by their assigned roles.",
+      "architecture": "The platform follows a secure multi-tenant architecture built with NestJS and React.js. Tenant data is isolated using companyId and branchId across protected operations, ensuring that records remain within the correct organizational boundary. Role-based access control governs module, screen, and action permissions, while reusable frontend modules support dashboards, vehicles, drivers, assignments, customers, contracts, orders, employees, expenses, maintenance, mileage, and accident management.",
+      "keyFeatures": ["RBAC (Role Base Access Control)", "Track Expenses"],
+      "challenges": ["RBAC"],
+      "results": "Delivered a centralized fleet operations platform that gives administrators clear visibility into drivers, vehicles, customers, active and expired contracts, assignments, orders, revenue, expenses, and net profit. The system replaces fragmented operational processes with a secure, structured, and scalable workflow while supporting multiple fleet companies and branches within a single platform.",
+      "liveUrl": "https://vgasoftwares.com/delivery-fleet-dev/",
+      "githubUrl": null,
+      "status": "live",
+      "featured": true
+    },
+    {
       "slug": "slamsport-ai",
       "title": "SlamSport AI",
       "category": "Sports",
@@ -54,7 +368,7 @@
       "liveUrl": "https://onlineresumaker.com/",
       "githubUrl": null,
       "status": "live",
-      "featured": true
+      "featured": false
     },
     {
       "slug": "vitasoftware",
@@ -82,7 +396,7 @@
       "liveUrl": "https://vitasoftware.de/",
       "githubUrl": null,
       "status": "live",
-      "featured": true
+      "featured": false
     },
     {
       "slug": "pay-the-debt-coin",
@@ -137,42 +451,6 @@
       "githubUrl": null,
       "status": "live",
       "featured": false
-    },
-    {
-      "slug": "delivery-fleet-system",
-      "title": "Delivery Fleet",
-      "category": "Fleet Management ERP",
-      "shortDescription": "A secure multi-tenant delivery fleet management system for managing vehicles, drivers, customer contracts, assignments, orders, expenses, and operational performance.",
-      "description": "Delivery Fleet is a multi-tenant fleet management platform designed for companies providing delivery services to hotels and restaurants. I developed the frontend dashboard for managing the complete operational workflow, including drivers, vehicles, customer contracts, car-driver assignments, orders, employees, expenses, revenue, maintenance, mileage, and accidents. The system provides each authorized user with a focused experience based on their assigned company, branch, role, and permissions.",
-      "role": "Full-Stack Developer",
-      "image": {
-        "src": "/projects-imgs/delivery-fleet.png",
-        "alt": "Delivery Fleet management system screenshot",
-        "width": 1914,
-        "height": 768
-      },
-      "images": [],
-      "mobileImages": [
-        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-1.webp", "alt": "Delivery Fleet driver app splash screen", "width": 330, "height": 592},
-        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-2.webp", "alt": "Delivery Fleet driver app sign-in screen", "width": 330, "height": 592},
-        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-3.webp", "alt": "Delivery Fleet driver requests dashboard with leave balance", "width": 330, "height": 592},
-        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-4.webp", "alt": "Delivery Fleet driver request categories including maintenance, fuel and leave", "width": 330, "height": 592},
-        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-5.webp", "alt": "Delivery Fleet maintenance request form with document upload", "width": 330, "height": 592},
-        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-6.webp", "alt": "Delivery Fleet language selection for English and Arabic", "width": 330, "height": 592},
-        {"src": "/projects-imgs/delivery-fleet-system/mobile/screen-7.webp", "alt": "Delivery Fleet driver profile screen", "width": 330, "height": 592}
-      ],
-      "mobileCoverIndex": 2,
-      "technologies": ["NestJS","React","Tailwind CSS","PostgreSQL","Push Notifications","JWT"],
-      "problem": "Delivery fleet companies often manage drivers, vehicles, customer contracts, assignments, orders, and financial records through disconnected tools or manual processes. This makes it difficult to control data access, monitor daily operations, track profitability, and ensure that users only access the information and screens relevant to their responsibilities.",
-      "solution": "I developed a centralized and responsive administration dashboard that allows fleet companies to manage their operational data from one place. The system supports role-based access control, permission-based navigation, company and branch-level data isolation, customer contract management, car-driver pairing, customer assignments, and real-time operational summaries. Each super administrator can access only their own company’s data, while other users see only the modules and actions permitted by their assigned roles.",
-      "architecture": "The platform follows a secure multi-tenant architecture built with NestJS and React.js. Tenant data is isolated using companyId and branchId across protected operations, ensuring that records remain within the correct organizational boundary. Role-based access control governs module, screen, and action permissions, while reusable frontend modules support dashboards, vehicles, drivers, assignments, customers, contracts, orders, employees, expenses, maintenance, mileage, and accident management.",
-      "keyFeatures": ["RBAC (Role Base Access Control)", "Track Expenses"],
-      "challenges": ["RBAC"],
-      "results": "Delivered a centralized fleet operations platform that gives administrators clear visibility into drivers, vehicles, customers, active and expired contracts, assignments, orders, revenue, expenses, and net profit. The system replaces fragmented operational processes with a secure, structured, and scalable workflow while supporting multiple fleet companies and branches within a single platform.",
-      "liveUrl": "https://vgasoftwares.com/delivery-fleet-dev/",
-      "githubUrl": null,
-      "status": "live",
-      "featured": true
     }
   ]
 }
