@@ -341,10 +341,7 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
                 <label htmlFor="contact-website">Leave this empty</label>
                 <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
               </div>
-              <div className="mt-6 flex flex-col-reverse gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-                <p className="text-center text-xs leading-5 text-foreground-secondary/70 sm:max-w-[28ch] sm:text-left">
-                  {canSendDirectly ? contact.formNote : contact.fallbackFormNote}
-                </p>
+              <div className="mt-6 flex sm:justify-end">
                 <Button type="submit" variant="primary" disabled={status === "sending"} aria-busy={status === "sending"} className="w-full sm:w-auto">
                   {status === "sending" ? (
                     <>

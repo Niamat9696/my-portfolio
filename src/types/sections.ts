@@ -77,8 +77,6 @@ export interface ContactContent {
   sendingLabel: string;
   successMessage: string;
   errorMessage: string;
-  formNote: string;
-  fallbackFormNote: string;
   validation: ContactValidationMessages;
 }
 

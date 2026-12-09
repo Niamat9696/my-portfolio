@@ -45,8 +45,6 @@
   "sendingLabel": "Sending…",
   "successMessage": "Thanks! Your message is on its way. I'll reply soon.",
   "errorMessage": "Something went wrong sending your message. Please try again or email me directly.",
-  "formNote": "Your message goes straight to my inbox.",
-  "fallbackFormNote": "Sending opens a pre-filled Gmail draft addressed to me.",
   "validation": {
     "nameRequired": "Please enter your name.",
     "emailRequired": "Please enter your email address.",
