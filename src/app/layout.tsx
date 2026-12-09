@@ -8,7 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { BackgroundEffects } from "@/components/layout/BackgroundEffects";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
-import { getConfiguredSocialLinks, getNavigation, getPersonalInfo, getUiLabels } from "@/lib/content";
+import { getConfiguredSocialLinks, getNavigation, getPersonalInfo, getSkillGroups, getUiLabels } from "@/lib/content";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/constants/site";
 
@@ -67,6 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const socialLinks = getConfiguredSocialLinks();
   const uiLabels = getUiLabels();
   const personal = getPersonalInfo();
+  const skillGroups = getSkillGroups();
 
   const personJsonLd = {
     "@context": "https://schema.org",
@@ -76,6 +77,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     ...(personal.location ? { address: personal.location } : {}),
     url: SITE_URL,
     sameAs: socialLinks.filter((link) => link.url && !link.url.startsWith("mailto:")).map((link) => link.url),
+    knowsAbout: skillGroups.flatMap((group) => group.technologies),
+    areaServed: "Worldwide",
   };
 
   return (
