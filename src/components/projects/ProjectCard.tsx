@@ -158,6 +158,19 @@ export function ProjectCard({ project, reverse, index, uiLabels }: ProjectCardPr
                   {uiLabels.viewOnGithubLabel}
                 </a>
               )}
+
+              {project.liveLinks?.map((link) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm text-foreground-secondary transition-colors duration-200 hover:text-foreground"
+                >
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  {link.label}
+                </a>
+              ))}
             </div>
     </div>
   );

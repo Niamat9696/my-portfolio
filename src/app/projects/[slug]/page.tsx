@@ -186,7 +186,7 @@ export default async function ProjectCaseStudyPage({
                 </p>
               )}
 
-              {(project.liveUrl || project.githubUrl) && (
+              {(project.liveUrl || project.githubUrl || (project.liveLinks?.length ?? 0) > 0) && (
                 <div className="mt-8 flex flex-wrap gap-3">
                   {project.liveUrl && (
                     <Button href={project.liveUrl} external variant="primary">
@@ -200,6 +200,12 @@ export default async function ProjectCaseStudyPage({
                       {uiLabels.viewOnGithubLabel}
                     </Button>
                   )}
+                  {project.liveLinks?.map((link) => (
+                    <Button key={link.url} href={link.url} external variant="secondary">
+                      {link.label}
+                      <MoveUpRight className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                  ))}
                 </div>
               )}
             </div>

@@ -70,7 +70,10 @@
       "stack": "NestJS, React.js, Tailwind CSS, MongoDB",
       "url": "https://cube-edu.com",
       "description": "Education ecosystem spanning admin dashboard, teacher dashboard, and student mobile app, powered by a shared NestJS API with distinct role-based experiences.",
-      "extraLinks": []
+      "extraLinks": [
+        { "label": "Teacher", "url": "https://cube-edu.com/teacher-dashboard" },
+        { "label": "Admin", "url": "https://cube-edu.com/admin-dashboard" }
+      ]
     },
     {
       "id": "amirni",
@@ -79,9 +82,9 @@
       "url": "https://amirni.com",
       "description": "Multi-sided marketplace with admin, vendor, and logistics dashboards plus customer and driver mobile apps — five connected interfaces on one backend.",
       "extraLinks": [
-        { "label": "Admin", "url": "https://amirni.com/dev/admin/login" },
-        { "label": "Vendor", "url": "https://amirni.com/dev/vendor/login" },
-        { "label": "Logistics", "url": "https://amirni.com/dev/logistics/login" }
+        { "label": "Admin", "url": "https://amirni.com/dev/admin" },
+        { "label": "Vendor", "url": "https://amirni.com/dev/vendor" },
+        { "label": "Logistics", "url": "https://amirni.com/dev/logistics" }
       ]
     },
     {

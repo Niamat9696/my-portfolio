@@ -7,6 +7,11 @@ export interface ProjectImage {
   height: number;
 }
 
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -32,6 +37,8 @@ export interface Project {
   results: string | null;
   liveUrl: string | null;
   githubUrl: string | null;
+  /** Additional live links, e.g. individual role dashboards. */
+  liveLinks?: ProjectLink[];
   /** `null` when the current status hasn't been confirmed — hide the status badge. */
   status: ProjectStatus | null;
   featured: boolean;

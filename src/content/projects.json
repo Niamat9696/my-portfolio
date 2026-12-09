@@ -104,6 +104,11 @@
       "results": null,
       "liveUrl": null,
       "githubUrl": null,
+      "liveLinks": [
+        {"label": "Admin Dashboard", "url": "https://amirni.com/dev/admin"},
+        {"label": "Vendor Dashboard", "url": "https://amirni.com/dev/vendor"},
+        {"label": "Logistics Dashboard", "url": "https://amirni.com/dev/logistics"}
+      ],
       "status": null,
       "featured": true
     },
@@ -278,6 +283,10 @@
       "results": null,
       "liveUrl": null,
       "githubUrl": null,
+      "liveLinks": [
+        {"label": "Teacher Dashboard", "url": "https://cube-edu.com/teacher-dashboard"},
+        {"label": "Admin Dashboard", "url": "https://cube-edu.com/admin-dashboard"}
+      ],
       "status": null,
       "featured": true
     },
