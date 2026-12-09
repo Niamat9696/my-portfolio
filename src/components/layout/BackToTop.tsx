@@ -3,6 +3,7 @@
 import { ArrowUp } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useScrolled } from "@/hooks/useScrolled";
+import { scrollToTop } from "@/lib/smooth-scroll";
 
 interface BackToTopProps {
   label: string;
@@ -16,7 +17,7 @@ export function BackToTop({ label }: BackToTopProps) {
       {visible && (
         <motion.button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={scrollToTop}
           aria-label={label}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}

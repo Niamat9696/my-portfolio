@@ -9,6 +9,7 @@ import { DownloadCvButton } from "@/components/ui/DownloadCvButton";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { toGmailComposeUrl } from "@/lib/email";
 import { withBasePath } from "@/lib/base-path";
+import { scrollToElement, setScrollLocked } from "@/lib/smooth-scroll";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useScrolled } from "@/hooks/useScrolled";
@@ -31,6 +32,17 @@ const itemVariants: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: "easeOut" } },
 };
 
+/** Page-load entrance: brand, links and actions rise in one after another. */
+const barVariants: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
+};
+
+const barItemVariants: Variants = {
+  hidden: { opacity: 0, y: -10 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] } },
+};
+
 const noopMenuVariants: Variants = { hidden: { opacity: 1 }, visible: { opacity: 1 } };
 const noopItemVariants: Variants = { hidden: { opacity: 1, y: 0 }, visible: { opacity: 1, y: 0 } };
 
@@ -41,16 +53,18 @@ const noopItemVariants: Variants = { hidden: { opacity: 1, y: 0 }, visible: { op
  * current `/my-portfolio/` — it updates the URL but never scrolls.
  * On other pages the Link navigates home and Next.js scrolls to the hash.
  */
-function scrollToSection(event: MouseEvent<HTMLAnchorElement>, hash: string, onHomePage: boolean) {
-  if (!onHomePage || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+function claimSectionClick(
+  event: MouseEvent<HTMLAnchorElement>,
+  hash: string,
+  onHomePage: boolean,
+): HTMLElement | null {
+  if (!onHomePage || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return null;
   const target = document.getElementById(hash.replace("#", ""));
-  if (!target) return;
+  if (!target) return null;
 
   event.preventDefault();
-  // Uses the CSS `scroll-behavior` (smooth, or instant under reduced motion)
-  // and honours each section's `scroll-margin-top` for the fixed header.
-  target.scrollIntoView();
   window.history.pushState(null, "", hash);
+  return target;
 }
 
 export function Navbar({ navigation, socialLinks, uiLabels }: NavbarProps) {
@@ -59,17 +73,27 @@ export function Navbar({ navigation, socialLinks, uiLabels }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  /**
+   * Section picked from the mobile menu. Scrolling waits until the menu has
+   * closed: while it is open the page has no scrollbar, so its layout (and
+   * every section's position) differs from the layout we scroll in.
+   */
+  const pendingSectionRef = useRef<HTMLElement | null>(null);
   const sectionIds = navigation.links.map((link) => link.href.replace("#", ""));
   const activeId = useActiveSection(sectionIds);
   const prefersReducedMotion = usePrefersReducedMotion();
   const menu = prefersReducedMotion ? noopMenuVariants : menuVariants;
   const item = prefersReducedMotion ? noopItemVariants : itemVariants;
+  const bar = prefersReducedMotion ? noopMenuVariants : barVariants;
+  const barItem = prefersReducedMotion ? noopItemVariants : barItemVariants;
 
   useEffect(() => {
     if (!menuOpen) return;
 
     const menuButton = menuButtonRef.current;
+    const pendingSection = pendingSectionRef;
     document.body.style.overflow = "hidden";
+    setScrollLocked(true);
     closeButtonRef.current?.focus();
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
@@ -78,8 +102,14 @@ export function Navbar({ navigation, socialLinks, uiLabels }: NavbarProps) {
 
     return () => {
       document.body.style.overflow = "";
+      setScrollLocked(false);
       window.removeEventListener("keydown", handleKeyDown);
-      menuButton?.focus();
+      menuButton?.focus({ preventScroll: true });
+      const target = pendingSection.current;
+      pendingSection.current = null;
+      // Eased by Lenis when it is running, otherwise by the CSS `scroll-behavior`
+      // (instant under reduced motion). Both honour `scroll-margin-top`.
+      if (target) scrollToElement(target);
     };
   }, [menuOpen]);
 
@@ -98,30 +128,40 @@ export function Navbar({ navigation, socialLinks, uiLabels }: NavbarProps) {
             : "border-b border-transparent bg-transparent"
         }`}
       />
-      <nav className="mx-auto flex h-20 max-w-320 items-center justify-between px-5 sm:px-7 lg:px-8">
-        <Link
-          href="/"
-          className="flex items-center font-mono text-lg font-semibold text-foreground transition-transform duration-200 hover:scale-[1.03]"
-        >
-          <Image
-            src={withBasePath(navigation.brand)}
-            alt="Niamat Ullah — Full-Stack Engineer"
-            height={72}
-            width={217}
-            priority
-            className="h-9 w-auto sm:h-11"
-          />
-        </Link>
+      <motion.nav
+        variants={bar}
+        initial="hidden"
+        animate="visible"
+        className="mx-auto flex h-20 max-w-320 items-center justify-between px-5 sm:px-7 lg:px-8"
+      >
+        <motion.div variants={barItem}>
+          <Link
+            href="/"
+            className="flex items-center font-mono text-lg font-semibold text-foreground transition-transform duration-200 hover:scale-[1.03]"
+          >
+            <Image
+              src={withBasePath(navigation.brand)}
+              alt="Niamat Ullah — Full-Stack Engineer"
+              height={72}
+              width={217}
+              priority
+              className="h-9 w-auto sm:h-11"
+            />
+          </Link>
+        </motion.div>
 
         <ul className="hidden items-center gap-8 md:flex">
           {navigation.links.map((link) => {
             const id = link.href.replace("#", "");
             const isActive = activeId === id;
             return (
-              <li key={link.href}>
+              <motion.li key={link.href} variants={barItem}>
                 <Link
                   href={`/${link.href}`}
-                  onClick={(event) => scrollToSection(event, link.href, onHomePage)}
+                  onClick={(event) => {
+                    const target = claimSectionClick(event, link.href, onHomePage);
+                    if (target) scrollToElement(target);
+                  }}
                   aria-current={isActive ? "true" : undefined}
                   className={`relative text-sm transition-colors duration-200 after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-linear-to-r after:from-violet after:via-primary after:to-accent after:transition-transform after:duration-200 hover:text-foreground hover:after:scale-x-100 ${
                     isActive ? "text-foreground" : "text-foreground-secondary"
@@ -141,12 +181,12 @@ export function Navbar({ navigation, socialLinks, uiLabels }: NavbarProps) {
                     />
                   )}
                 </Link>
-              </li>
+              </motion.li>
             );
           })}
         </ul>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <motion.div variants={barItem} className="hidden items-center gap-3 md:flex">
           {socialLinks.map((link) =>
             link.url ? (
               <a
@@ -170,9 +210,10 @@ export function Navbar({ navigation, socialLinks, uiLabels }: NavbarProps) {
             startedLabel={navigation.downloadCvStartedLabel}
             className="ml-1"
           />
-        </div>
+        </motion.div>
 
-        <button
+        <motion.button
+          variants={barItem}
           ref={menuButtonRef}
           type="button"
           onClick={() => setMenuOpen(true)}
@@ -182,8 +223,8 @@ export function Navbar({ navigation, socialLinks, uiLabels }: NavbarProps) {
           className="relative grid h-11 w-11 place-items-center rounded-xl border border-white/10 text-foreground transition-all duration-200 hover:border-accent/40 hover:text-accent md:hidden"
         >
           <Menu className="h-6 w-6" aria-hidden="true" />
-        </button>
-      </nav>
+        </motion.button>
+      </motion.nav>
 
       <AnimatePresence>
         {menuOpen && (
@@ -228,8 +269,8 @@ export function Navbar({ navigation, socialLinks, uiLabels }: NavbarProps) {
                   <Link
                     href={`/${link.href}`}
                     onClick={(event) => {
+                      pendingSectionRef.current = claimSectionClick(event, link.href, onHomePage);
                       setMenuOpen(false);
-                      scrollToSection(event, link.href, onHomePage);
                     }}
                     className="block border-b border-white/7 py-4 text-xl font-medium text-foreground-secondary transition-colors duration-200 hover:text-foreground"
                   >

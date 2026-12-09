@@ -7,6 +7,7 @@ import { ClickEffects } from "@/components/layout/ClickEffects";
 import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { BackgroundEffects } from "@/components/layout/BackgroundEffects";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { getConfiguredSocialLinks, getNavigation, getPersonalInfo, getUiLabels } from "@/lib/content";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/constants/site";
 
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </linearGradient>
           </defs>
         </svg>
+        <SmoothScroll />
         <BackgroundEffects />
         <Navbar navigation={navigation} socialLinks={socialLinks} uiLabels={uiLabels} />
         <main id="main-content" className="flex-1">

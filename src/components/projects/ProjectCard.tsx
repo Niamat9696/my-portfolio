@@ -4,6 +4,7 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import { Container } from "@/components/ui/Container";
 import { TechPill } from "@/components/ui/TechPill";
+import { ImageReveal } from "@/components/ui/ImageReveal";
 import { ProjectImagePlaceholder } from "./ProjectImagePlaceholder";
 import { projectStatusLabels } from "@/constants/project-status";
 import { withBasePath } from "@/lib/base-path";
@@ -37,17 +38,19 @@ export function ProjectCard({ project, reverse, index, uiLabels }: ProjectCardPr
         </span>
       </div>
       <div className="relative aspect-16/10">
-      {project.image ? (
-        <Image
-          src={withBasePath(project.image.src)}
-          alt={project.image.alt}
-          fill
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-contain transition-transform duration-500 group-hover:scale-[1.025]"
-        />
-      ) : (
-        <ProjectImagePlaceholder title={project.title} />
-      )}
+        <ImageReveal>
+          {project.image ? (
+            <Image
+              src={withBasePath(project.image.src)}
+              alt={project.image.alt}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-contain transition-transform duration-500 group-hover:scale-[1.025]"
+            />
+          ) : (
+            <ProjectImagePlaceholder title={project.title} />
+          )}
+        </ImageReveal>
       </div>
     </div>
   );
@@ -65,13 +68,15 @@ export function ProjectCard({ project, reverse, index, uiLabels }: ProjectCardPr
           }`}
           style={{ aspectRatio: `${mobileCover.width} / ${mobileCover.height}` }}
         >
-          <Image
-            src={withBasePath(mobileCover.src)}
-            alt={mobileCover.alt}
-            fill
-            sizes="(min-width: 1024px) 180px, 26vw"
-            className="object-cover"
-          />
+          <ImageReveal delay={0.25}>
+            <Image
+              src={withBasePath(mobileCover.src)}
+              alt={mobileCover.alt}
+              fill
+              sizes="(min-width: 1024px) 180px, 26vw"
+              className="object-cover"
+            />
+          </ImageReveal>
         </div>
       )}
     </div>
@@ -178,7 +183,7 @@ export function ProjectCard({ project, reverse, index, uiLabels }: ProjectCardPr
   return (
     <article className="group">
       <Container>
-        <div className="gradient-border grid items-center gap-8 rounded-[1.75rem] bg-card/45 p-4 sm:p-7 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:p-9">
+        <div className="gradient-border gradient-border-spin grid items-center gap-8 rounded-[1.75rem] bg-card/45 p-4 sm:p-7 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:p-9">
           {media}
           {info}
         </div>

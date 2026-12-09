@@ -26,6 +26,12 @@ const itemMotion: Variants = {
   hidden: { opacity: 0, y: 16 },
   show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
 };
+/** Headline words slide up out of a mask, one after another. */
+const headlineMotion: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
+const wordMotion: Variants = {
+  hidden: { y: "105%" },
+  show: { y: "0%", transition: { duration: 0.75, ease: [0.2, 0.8, 0.2, 1] } },
+};
 const noopVariants: Variants = { hidden: { opacity: 1, y: 0 }, show: { opacity: 1, y: 0 } };
 
 export function Hero({ hero, personal, socialLinks, uiLabels }: HeroProps) {
@@ -42,6 +48,9 @@ export function Hero({ hero, personal, socialLinks, uiLabels }: HeroProps) {
 
   const container = prefersReducedMotion ? noopVariants : containerMotion;
   const child = prefersReducedMotion ? noopVariants : itemMotion;
+  const headline = prefersReducedMotion ? noopVariants : headlineMotion;
+  const word = prefersReducedMotion ? noopVariants : wordMotion;
+  const headlineWords = hero.headline.split(" ");
 
   return (
     <section id="hero" className="relative flex min-h-[95svh] scroll-mt-24 items-center overflow-hidden pb-10 pt-28 sm:pb-16 lg:pb-20 lg:pt-32">
@@ -54,11 +63,22 @@ export function Hero({ hero, personal, socialLinks, uiLabels }: HeroProps) {
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-foreground-secondary">{hero.greeting}</p>
         </motion.div>
 
-        <motion.div variants={child}>
-          <h1 className="mt-6 max-w-4xl text-[clamp(2.65rem,1.55rem+4.5vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.055em] text-foreground text-balance">
-            {hero.headline}
-          </h1>
-        </motion.div>
+        <motion.h1
+          variants={headline}
+          aria-label={hero.headline}
+          className="mt-6 max-w-4xl text-[clamp(2.65rem,1.55rem+4.5vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.055em] text-foreground text-balance"
+        >
+          {headlineWords.map((text, index) => (
+            <span key={`${text}-${index}`} aria-hidden="true">
+              <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-top">
+                <motion.span variants={word} className="inline-block">
+                  {text}
+                </motion.span>
+              </span>
+              {index < headlineWords.length - 1 ? " " : null}
+            </span>
+          ))}
+        </motion.h1>
 
         <motion.div variants={child} className="mt-5 flex h-9 items-center gap-3 overflow-hidden sm:h-10">
           <span className="font-mono text-sm text-gradient-logo" aria-hidden="true">{"//"}</span>

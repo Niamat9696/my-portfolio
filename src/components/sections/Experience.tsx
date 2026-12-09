@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TechPill } from "@/components/ui/TechPill";
 import { Reveal } from "@/components/ui/Reveal";
+import { TimelineDot, TimelineProgress } from "@/components/ui/TimelineProgress";
 import { formatDateRange } from "@/lib/format-date";
 
 /** Developer-style log: each role is a "commit" on a vertical branch line. */
@@ -18,7 +19,7 @@ export function Experience() {
           <SectionHeading label={copy.sectionLabel} heading={copy.heading} />
         </Reveal>
 
-        <div className="relative mt-10 space-y-8 sm:mt-14 before:absolute before:bottom-6 before:left-[11px] before:top-6 before:w-px before:bg-linear-to-b before:from-violet before:via-primary/40 before:to-transparent sm:space-y-12">
+        <TimelineProgress className="mt-10 space-y-8 sm:mt-14 sm:space-y-12">
           {entries.map((entry, index) => {
             const dateRange = formatDateRange(
               entry.startDate,
@@ -29,16 +30,9 @@ export function Experience() {
 
             return (
               <Reveal key={entry.id} delay={index * 0.08} className="relative pl-11 sm:pl-16">
-                <span
-                  className="absolute left-0 top-6 z-10 grid h-6 w-6 place-items-center rounded-full border border-white/15 bg-background"
-                  aria-hidden="true"
-                >
-                  <span
-                    className={`h-2.5 w-2.5 rounded-full bg-gradient-logo-dot ${entry.isCurrent ? "animate-signal" : ""}`}
-                  />
-                </span>
+                <TimelineDot pulse={entry.isCurrent} />
 
-                <article className="gradient-border overflow-hidden rounded-2xl bg-card/55">
+                <article className="gradient-border gradient-border-spin overflow-hidden rounded-2xl bg-card/55">
                   {/* Terminal-style header bar */}
                   <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-white/7 bg-white/[0.02] px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-foreground-secondary sm:px-7">
                     <span className="inline-flex items-center gap-2">
@@ -100,7 +94,7 @@ export function Experience() {
               </Reveal>
             );
           })}
-        </div>
+        </TimelineProgress>
       </Container>
     </section>
   );

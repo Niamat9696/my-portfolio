@@ -78,7 +78,7 @@ export function Skills() {
               <Reveal
                 key={group.id}
                 delay={index * 0.05}
-                className={`group gradient-border relative rounded-2xl bg-card/55 p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6 ${
+                className={`group gradient-border gradient-border-spin relative rounded-2xl bg-card/55 p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6 ${
                   index === 0 || index === 5 ? "lg:col-span-2" : ""
                 }`}
               >

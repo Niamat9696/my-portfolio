@@ -39,7 +39,7 @@ export function Projects() {
               <Reveal key={project.slug} delay={index * 0.06}>
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="group gradient-border flex h-full flex-col rounded-2xl bg-card/45 p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6"
+                  className="group gradient-border gradient-border-spin flex h-full flex-col rounded-2xl bg-card/45 p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6"
                 >
                   <div className="flex items-start justify-between gap-3">
                     {project.category && (
