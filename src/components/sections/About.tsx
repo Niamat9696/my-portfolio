@@ -27,7 +27,7 @@ export function About() {
               </div>
             )}
 
-            <div className="mt-9 grid gap-7 border-t border-white/8 pt-8 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <div className="mt-9 grid gap-7 border-t border-ink/8 pt-8 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {about.paragraphs.slice(1).map((paragraph, index) => (
                 <div key={paragraph}>
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-gradient-logo">
@@ -50,14 +50,14 @@ export function About() {
           </Reveal>
 
           <Reveal delay={0.2} className="lg:pt-2">
-            <div className="surface-grid relative overflow-hidden rounded-2xl border border-white/10 bg-card/75 p-6 shadow-[0_24px_80px_-48px_rgba(34,211,238,0.45)] sm:p-8">
+            <div className="surface-grid relative overflow-hidden rounded-2xl border border-ink/10 bg-card/75 p-6 shadow-[0_24px_80px_-48px_rgba(34,211,238,0.45)] sm:p-8">
               <div className="absolute right-0 top-0 h-24 w-24 bg-accent/5 blur-3xl" aria-hidden="true" />
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gradient-logo">
                 How I work
               </p>
               <ul className="mt-6">
                 {process.steps.map((step) => (
-                  <li key={step.number} className="flex items-start gap-4 border-t border-white/8 py-4 first:border-0 first:pt-0 last:pb-0">
+                  <li key={step.number} className="flex items-start gap-4 border-t border-ink/8 py-4 first:border-0 first:pt-0 last:pb-0">
                     <span className="mt-0.5 font-mono text-[10px] text-gradient-logo">{step.number}</span>
                     <div>
                       <p className="text-sm font-semibold text-foreground">{step.title}</p>

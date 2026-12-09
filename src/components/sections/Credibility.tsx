@@ -6,11 +6,11 @@ export function Credibility() {
   const items = getCredibilityItems();
 
   return (
-    <section aria-label="Credibility highlights" className="relative border-y border-white/8 bg-background-secondary/35 py-8 backdrop-blur-sm">
+    <section aria-label="Credibility highlights" className="relative border-y border-ink/8 bg-background-secondary/35 py-8 backdrop-blur-sm">
       <Container>
         <div className="grid max-w-md grid-cols-2 gap-y-8">
           {items.map((item, index) => (
-            <Reveal key={item.label} delay={index * 0.08} className="relative px-3 text-left sm:px-5 md:not-last:border-r md:border-white/8">
+            <Reveal key={item.label} delay={index * 0.08} className="relative px-3 text-left sm:px-5 md:not-last:border-r md:border-ink/8">
               {item.value && (
                 <p className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
                   {item.value}

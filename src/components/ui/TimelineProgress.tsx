@@ -23,7 +23,7 @@ export function TimelineProgress({ children, className = "" }: TimelineProgressP
     <div ref={ref} className={`relative ${className}`.trim()}>
       <span
         aria-hidden="true"
-        className="absolute bottom-6 left-[11px] top-6 w-px bg-white/8"
+        className="absolute bottom-6 left-[11px] top-6 w-px bg-ink/8"
       />
       <motion.span
         aria-hidden="true"

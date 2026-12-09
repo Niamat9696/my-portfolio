@@ -67,7 +67,7 @@ function DetailBlock({ id, index, title, children, emphasis = false }: DetailBlo
       id={id}
       aria-labelledby={`${id}-title`}
       className={`scroll-mt-28 rounded-2xl border p-5 sm:p-8 ${
-        emphasis ? "border-primary/20 bg-primary/[0.055]" : "border-white/8 bg-card/35"
+        emphasis ? "border-primary/20 bg-primary/[0.055]" : "border-ink/8 bg-card/35"
       }`}
     >
       <div className="mb-5 flex items-center gap-3">
@@ -153,7 +153,7 @@ export default async function ProjectCaseStudyPage({
           {uiLabels.backToProjectsLabel}
         </Link>
 
-        <header className="relative mt-6 overflow-hidden rounded-[1.75rem] border border-white/10 bg-card/55 p-6 sm:p-9 lg:p-12">
+        <header className="relative mt-6 overflow-hidden rounded-[1.75rem] border border-ink/10 bg-card/55 p-6 sm:p-9 lg:p-12">
           <div className="surface-grid absolute inset-0 opacity-45" aria-hidden="true" />
           <div
             className="absolute -right-20 -top-24 h-80 w-80 rounded-full bg-primary/15 blur-[110px]"
@@ -210,7 +210,7 @@ export default async function ProjectCaseStudyPage({
               )}
             </div>
 
-            <dl className="grid grid-cols-2 gap-x-5 gap-y-6 border-t border-white/10 pt-6 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <dl className="grid grid-cols-2 gap-x-5 gap-y-6 border-t border-ink/10 pt-6 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
               {project.role && (
                 <div>
                   <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-foreground-secondary/65">
@@ -242,12 +242,12 @@ export default async function ProjectCaseStudyPage({
           </div>
         </header>
 
-        <figure className="relative mt-6 overflow-hidden rounded-[1.5rem] border border-white/10 bg-background-secondary shadow-[0_35px_100px_-52px_rgba(59,130,246,0.65)]">
-          <div className="flex h-9 items-center gap-1.5 border-b border-white/8 bg-card/80 px-4" aria-hidden="true">
-            <span className="h-2 w-2 rounded-full bg-white/15" />
-            <span className="h-2 w-2 rounded-full bg-white/10" />
-            <span className="h-2 w-2 rounded-full bg-white/10" />
-            <span className="ml-3 h-1.5 w-20 rounded-full bg-white/7" />
+        <figure className="relative mt-6 overflow-hidden rounded-[1.5rem] border border-ink/10 bg-background-secondary shadow-[0_35px_100px_-52px_rgba(59,130,246,0.65)]">
+          <div className="flex h-9 items-center gap-1.5 border-b border-ink/8 bg-card/80 px-4" aria-hidden="true">
+            <span className="h-2 w-2 rounded-full bg-ink/15" />
+            <span className="h-2 w-2 rounded-full bg-ink/10" />
+            <span className="h-2 w-2 rounded-full bg-ink/10" />
+            <span className="ml-3 h-1.5 w-20 rounded-full bg-ink/7" />
           </div>
           {gallery.length > 0 ? (
             <ImageSlider
@@ -345,12 +345,12 @@ export default async function ProjectCaseStudyPage({
 
         <nav
           aria-label={uiLabels.projectNavigationLabel}
-          className="mt-16 grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-2"
+          className="mt-16 grid gap-4 border-t border-ink/10 pt-8 sm:grid-cols-2"
         >
           {previousProject ? (
             <Link
               href={`/projects/${previousProject.slug}`}
-              className="group rounded-2xl border border-white/8 bg-card/35 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-card/55"
+              className="group rounded-2xl border border-ink/8 bg-card/35 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-card/55"
             >
               <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-foreground-secondary">
                 <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
@@ -364,7 +364,7 @@ export default async function ProjectCaseStudyPage({
           {nextProject && (
             <Link
               href={`/projects/${nextProject.slug}`}
-              className="group rounded-2xl border border-white/8 bg-card/35 p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-card/55 sm:text-right"
+              className="group rounded-2xl border border-ink/8 bg-card/35 p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-card/55 sm:text-right"
             >
               <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-foreground-secondary sm:justify-end">
                 {uiLabels.nextProjectLabel}

@@ -23,17 +23,17 @@ export function ProjectCard({ project, reverse, index, uiLabels }: ProjectCardPr
 
   const browser = (
     <div
-      className={`overflow-hidden rounded-2xl border border-white/10 bg-background-secondary transition-all duration-300 group-hover:-translate-y-1 group-hover:border-primary/35 group-hover:shadow-[0_28px_70px_-35px_rgba(59,130,246,0.55)] ${
+      className={`overflow-hidden rounded-2xl border border-ink/10 bg-background-secondary transition-all duration-300 group-hover:-translate-y-1 group-hover:border-primary/35 group-hover:shadow-[0_28px_70px_-35px_rgba(59,130,246,0.55)] ${
         mobileCover ? (reverse ? "ml-[14%]" : "mr-[14%]") : ""
       }`}
     >
-      <div className="flex items-center gap-3 border-b border-white/8 bg-white/[0.03] px-4 py-2.5" aria-hidden="true">
+      <div className="flex items-center gap-3 border-b border-ink/8 bg-ink/[0.03] px-4 py-2.5" aria-hidden="true">
         <span className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
         </span>
-        <span className="h-5 flex-1 truncate rounded-md bg-white/[0.04] px-3 font-mono text-[10px] leading-5 text-foreground-secondary/70">
+        <span className="h-5 flex-1 truncate rounded-md bg-ink/[0.04] px-3 font-mono text-[10px] leading-5 text-foreground-secondary/70">
           {project.slug}
         </span>
       </div>
@@ -63,7 +63,7 @@ export function ProjectCard({ project, reverse, index, uiLabels }: ProjectCardPr
       {browser}
       {mobileCover && (
         <div
-          className={`absolute bottom-0 w-[26%] max-w-[180px] overflow-hidden rounded-[1.1rem] border border-white/15 bg-background-secondary shadow-[0_24px_60px_-20px_rgba(0,0,0,0.75)] transition-transform duration-500 group-hover:-translate-y-2 ${
+          className={`absolute bottom-0 w-[26%] max-w-[180px] overflow-hidden rounded-[1.1rem] border border-ink/15 bg-background-secondary shadow-[0_24px_60px_-20px_rgba(0,0,0,0.75)] transition-transform duration-500 group-hover:-translate-y-2 ${
             reverse ? "left-0" : "right-0"
           }`}
           style={{ aspectRatio: `${mobileCover.width} / ${mobileCover.height}` }}
@@ -131,7 +131,7 @@ export function ProjectCard({ project, reverse, index, uiLabels }: ProjectCardPr
             <div className="mt-6 flex flex-wrap items-center gap-5">
               <Link
                 href={`/projects/${project.slug}`}
-                className="group/link bg-gradient-logo inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/10 px-5 text-sm font-medium text-white"
+                className="group/link bg-gradient-logo inline-flex min-h-11 items-center gap-2 rounded-xl border border-ink/10 px-5 text-sm font-medium text-white"
               >
                 {uiLabels.viewCaseStudyLabel}
                 <ArrowRight

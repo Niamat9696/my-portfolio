@@ -2,6 +2,8 @@ export interface UiLabels {
   backToTopLabel: string;
   openMenuLabel: string;
   closeMenuLabel: string;
+  lightThemeLabel: string;
+  darkThemeLabel: string;
   skipToContentLabel: string;
   viewCaseStudyLabel: string;
   liveSiteLabel: string;

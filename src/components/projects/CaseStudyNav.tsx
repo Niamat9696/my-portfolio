@@ -63,7 +63,7 @@ export function CaseStudyNav({ label, heading, sections }: CaseStudyNavProps) {
       <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-foreground-secondary/60">
         {heading}
       </p>
-      <ol className="relative mt-5 space-y-1 border-l border-white/10">
+      <ol className="relative mt-5 space-y-1 border-l border-ink/10">
         {sections.map((section, index) => {
           const isActive = section.id === activeId;
           return (
@@ -82,9 +82,9 @@ export function CaseStudyNav({ label, heading, sections }: CaseStudyNavProps) {
                 href={`#${section.id}`}
                 aria-current={isActive ? "location" : undefined}
                 onClick={() => setActiveId(section.id)}
-                className={`group relative ml-2 flex items-center gap-3 rounded-lg py-2 pl-3 pr-2 text-sm transition-all duration-200 hover:translate-x-1 hover:bg-white/[0.035] hover:text-foreground ${
+                className={`group relative ml-2 flex items-center gap-3 rounded-lg py-2 pl-3 pr-2 text-sm transition-all duration-200 hover:translate-x-1 hover:bg-ink/[0.035] hover:text-foreground ${
                   isActive
-                    ? "bg-white/[0.045] font-medium text-foreground"
+                    ? "bg-ink/[0.045] font-medium text-foreground"
                     : "text-foreground-secondary"
                 }`}
               >

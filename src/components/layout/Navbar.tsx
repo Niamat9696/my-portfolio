@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion, type Variants } from "motion/react";
 import { DownloadCvButton } from "@/components/ui/DownloadCvButton";
 import { SocialIcon } from "@/components/ui/SocialIcon";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { toGmailComposeUrl } from "@/lib/email";
 import { withBasePath } from "@/lib/base-path";
 import { scrollToElement, setScrollLocked } from "@/lib/smooth-scroll";
@@ -124,7 +125,7 @@ export function Navbar({ navigation, socialLinks, uiLabels }: NavbarProps) {
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 -z-10 transition-all duration-300 ${
           scrolled
-            ? "border-b border-white/8 bg-background/82 shadow-[0_12px_35px_-28px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+            ? "border-b border-ink/8 bg-background/82 shadow-[0_12px_35px_-28px_rgba(0,0,0,0.9)] backdrop-blur-xl"
             : "border-b border-transparent bg-transparent"
         }`}
       />
@@ -139,14 +140,7 @@ export function Navbar({ navigation, socialLinks, uiLabels }: NavbarProps) {
             href="/"
             className="flex items-center font-mono text-lg font-semibold text-foreground transition-transform duration-200 hover:scale-[1.03]"
           >
-            <Image
-              src={withBasePath(navigation.brand)}
-              alt="Niamat Ullah — Full-Stack Engineer"
-              height={72}
-              width={217}
-              priority
-              className="h-9 w-auto sm:h-11"
-            />
+            <BrandLogo brand={navigation.brand} className="h-9 w-auto sm:h-11" priority />
           </Link>
         </motion.div>
 
@@ -187,6 +181,7 @@ export function Navbar({ navigation, socialLinks, uiLabels }: NavbarProps) {
         </ul>
 
         <motion.div variants={barItem} className="hidden items-center gap-3 md:flex">
+          <ThemeToggle lightLabel={uiLabels.lightThemeLabel} darkLabel={uiLabels.darkThemeLabel} />
           {socialLinks.map((link) =>
             link.url ? (
               <a
@@ -212,18 +207,27 @@ export function Navbar({ navigation, socialLinks, uiLabels }: NavbarProps) {
           />
         </motion.div>
 
-        <motion.button
-          variants={barItem}
-          ref={menuButtonRef}
-          type="button"
-          onClick={() => setMenuOpen(true)}
-          aria-label={uiLabels.openMenuLabel}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          className="relative grid h-11 w-11 place-items-center rounded-xl border border-white/10 text-foreground transition-all duration-200 hover:border-accent/40 hover:text-accent md:hidden"
-        >
-          <Menu className="h-6 w-6" aria-hidden="true" />
-        </motion.button>
+        <div className="flex items-center gap-2 md:hidden">
+          <motion.div variants={barItem}>
+            <ThemeToggle
+              lightLabel={uiLabels.lightThemeLabel}
+              darkLabel={uiLabels.darkThemeLabel}
+              className="h-11 w-11"
+            />
+          </motion.div>
+          <motion.button
+            variants={barItem}
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-label={uiLabels.openMenuLabel}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="relative grid h-11 w-11 place-items-center rounded-xl border border-ink/10 text-foreground transition-all duration-200 hover:border-accent/40 hover:text-accent"
+          >
+            <Menu className="h-6 w-6" aria-hidden="true" />
+          </motion.button>
+        </div>
       </motion.nav>
 
       <AnimatePresence>
@@ -243,21 +247,14 @@ export function Navbar({ navigation, socialLinks, uiLabels }: NavbarProps) {
               className="flex h-16 items-center justify-between px-4 sm:px-6"
             >
               <span className="font-mono text-lg font-semibold text-foreground">
-                <Image
-                  src={withBasePath(navigation.brand)}
-                  alt="Niamat Ullah — Full-Stack Engineer"
-                  height={72}
-                  width={217}
-                  priority
-                  className="h-10 w-auto "
-                />
+                <BrandLogo brand={navigation.brand} className="h-10 w-auto" />
               </span>
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label={uiLabels.closeMenuLabel}
-                className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 text-foreground transition-all duration-200 hover:border-accent/40 hover:text-accent"
+                className="grid h-11 w-11 place-items-center rounded-xl border border-ink/10 text-foreground transition-all duration-200 hover:border-accent/40 hover:text-accent"
               >
                 <X className="h-6 w-6" aria-hidden="true" />
               </button>
@@ -272,7 +269,7 @@ export function Navbar({ navigation, socialLinks, uiLabels }: NavbarProps) {
                       pendingSectionRef.current = claimSectionClick(event, link.href, onHomePage);
                       setMenuOpen(false);
                     }}
-                    className="block border-b border-white/7 py-4 text-xl font-medium text-foreground-secondary transition-colors duration-200 hover:text-foreground"
+                    className="block border-b border-ink/7 py-4 text-xl font-medium text-foreground-secondary transition-colors duration-200 hover:text-foreground"
                   >
                     {link.label}
                   </Link>
@@ -313,5 +310,34 @@ export function Navbar({ navigation, socialLinks, uiLabels }: NavbarProps) {
         )}
       </AnimatePresence>
     </header>
+  );
+}
+
+const BRAND_ALT = "Niamat Ullah — Full-Stack Engineer";
+
+/**
+ * The logo's wordmark is white, so the light theme swaps in a copy with a navy
+ * wordmark (`Logo-light.png` next to the configured brand image).
+ */
+function BrandLogo({ brand, className, priority = false }: { brand: string; className: string; priority?: boolean }) {
+  const lightBrand = brand.replace(/(\.[a-z]+)$/i, "-light$1");
+  return (
+    <>
+      <Image
+        src={withBasePath(brand)}
+        alt={BRAND_ALT}
+        height={72}
+        width={217}
+        priority={priority}
+        className={`${className} light:hidden`}
+      />
+      <Image
+        src={withBasePath(lightBrand)}
+        alt={BRAND_ALT}
+        height={72}
+        width={217}
+        className={`${className} hidden light:block`}
+      />
+    </>
   );
 }

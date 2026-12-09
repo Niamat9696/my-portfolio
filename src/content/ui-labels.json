@@ -2,6 +2,8 @@
   "backToTopLabel": "Back to top",
   "openMenuLabel": "Open navigation menu",
   "closeMenuLabel": "Close navigation menu",
+  "lightThemeLabel": "Switch to light theme",
+  "darkThemeLabel": "Switch to dark theme",
   "skipToContentLabel": "Skip to content",
   "viewCaseStudyLabel": "View Case Study",
   "liveSiteLabel": "Live Site",

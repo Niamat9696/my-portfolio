@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `light:` utilities apply while the light theme is active. */
+@custom-variant light (&:where(.light, .light *));
+
 :root {
   --color-bg: #090e17;
   --color-bg-secondary: #0c1424;
@@ -14,6 +17,9 @@
   --color-text-secondary: #94a3b8;
   --color-border: #1e293b;
   --color-success: #22c55e;
+  /* Neutral used for translucent overlays (hairline borders, glassy fills):
+     white on the dark theme, deep navy on the light one. */
+  --color-ink: #ffffff;
 
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
@@ -28,12 +34,57 @@
     #3b82f6 55%,
     #06b6d4 100%
   );
+  --logo-stop-1: #818cf8;
+  --logo-stop-2: #60a5fa;
+  --logo-stop-3: #22d3ee;
   --gradient-logo-text: linear-gradient(
     100deg,
-    #818cf8 0%,
-    #60a5fa 55%,
-    #22d3ee 100%
+    var(--logo-stop-1) 0%,
+    var(--logo-stop-2) 55%,
+    var(--logo-stop-3) 100%
   );
+
+  --page-glow-1: rgb(59 130 246 / 0.1);
+  --page-glow-2: rgb(34 211 238 / 0.06);
+  --page-base-from: #090e17;
+  --page-base-to: #080d16;
+  --section-band: rgb(15 23 42 / 0.42);
+
+  color-scheme: dark;
+}
+
+/*
+ * Light theme. Dark stays the default; the toggle in the navbar adds this
+ * class to <html> (persisted in localStorage, applied before first paint).
+ * Accent colours are deepened so text and icons keep contrast on white.
+ */
+html.light {
+  --color-bg: #f8fafc;
+  --color-bg-secondary: #eef2f7;
+  --color-bg-card: #ffffff;
+  --color-blue: #2563eb;
+  --color-blue-light: #3b82f6;
+  --color-cyan: #0891b2;
+  --color-violet: #6d28d9;
+  --color-magenta: #c026d3;
+  --color-pink: #db2777;
+  --color-text: #0f172a;
+  --color-text-secondary: #475569;
+  --color-border: #dbe2ec;
+  --color-success: #16a34a;
+  --color-ink: #0f172a;
+
+  --logo-stop-1: #4f46e5;
+  --logo-stop-2: #2563eb;
+  --logo-stop-3: #0891b2;
+
+  --page-glow-1: rgb(59 130 246 / 0.09);
+  --page-glow-2: rgb(34 211 238 / 0.08);
+  --page-base-from: #f8fafc;
+  --page-base-to: #f1f5f9;
+  --section-band: rgb(226 232 240 / 0.45);
+
+  color-scheme: light;
 }
 
 @theme inline {
@@ -50,6 +101,7 @@
   --color-foreground-secondary: var(--color-text-secondary);
   --color-border: var(--color-border);
   --color-success: var(--color-success);
+  --color-ink: var(--color-ink);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
 }
@@ -81,9 +133,9 @@ body::before {
   z-index: -2;
   content: "";
   background:
-    radial-gradient(circle at 16% 8%, rgb(59 130 246 / 0.1), transparent 25rem),
-    radial-gradient(circle at 86% 34%, rgb(34 211 238 / 0.06), transparent 24rem),
-    linear-gradient(180deg, #090e17 0%, #080d16 100%);
+    radial-gradient(circle at 16% 8%, var(--page-glow-1), transparent 25rem),
+    radial-gradient(circle at 86% 34%, var(--page-glow-2), transparent 24rem),
+    linear-gradient(180deg, var(--page-base-from) 0%, var(--page-base-to) 100%);
 }
 
 a,
@@ -113,7 +165,7 @@ button {
 
 ::selection {
   background: var(--color-blue);
-  color: var(--color-text);
+  color: #ffffff;
 }
 
 .text-gradient-brand,
@@ -172,7 +224,7 @@ button {
   z-index: -1;
   content: "";
   pointer-events: none;
-  background: linear-gradient(180deg, transparent, rgb(15 23 42 / 0.42), transparent);
+  background: linear-gradient(180deg, transparent, var(--section-band), transparent);
 }
 
 .hairline-gradient {
@@ -324,6 +376,33 @@ html {
 
   .marquee-track [aria-hidden="true"] {
     display: none;
+  }
+}
+
+/* The cursor glow brightens with "screen" on the dark theme; on the light
+   theme it tints with "multiply" instead, or it would be invisible. */
+html.light .cursor-glow-layer {
+  mix-blend-mode: multiply;
+}
+
+/* Theme switch: the new theme grows out of the toggle as a circle (see
+   ThemeToggle). Without View Transitions support the switch is instant. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 0%));
+  }
+  to {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 0%));
   }
 }
 

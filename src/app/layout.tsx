@@ -9,6 +9,7 @@ import { BackToTop } from "@/components/layout/BackToTop";
 import { BackgroundEffects } from "@/components/layout/BackgroundEffects";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { getConfiguredSocialLinks, getNavigation, getPersonalInfo, getUiLabels } from "@/lib/content";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/constants/site";
 
 const inter = Inter({
@@ -67,7 +68,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      // The inline theme script may add `light` before React hydrates.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <script
           type="application/ld+json"
@@ -84,9 +90,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               units over lucide's 24×24 viewBox so straight lines render too. */}
           <defs>
             <linearGradient id="logo-gradient" gradientUnits="userSpaceOnUse" x1="2" y1="4" x2="22" y2="20">
-              <stop offset="0%" stopColor="#818cf8" />
-              <stop offset="55%" stopColor="#60a5fa" />
-              <stop offset="100%" stopColor="#22d3ee" />
+              <stop offset="0%" style={{ stopColor: "var(--logo-stop-1)" }} />
+              <stop offset="55%" style={{ stopColor: "var(--logo-stop-2)" }} />
+              <stop offset="100%" style={{ stopColor: "var(--logo-stop-3)" }} />
             </linearGradient>
           </defs>
         </svg>

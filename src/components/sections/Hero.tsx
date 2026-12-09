@@ -119,7 +119,7 @@ export function Hero({ hero, personal, socialLinks, uiLabels }: HeroProps) {
           </Button>
         </motion.div>
 
-        <motion.div variants={child} className="mt-9 flex flex-wrap items-center gap-5 border-t border-white/8 pt-6">
+        <motion.div variants={child} className="mt-9 flex flex-wrap items-center gap-5 border-t border-ink/8 pt-6">
           {socialLinks.map((link) => {
             if (!link.url) return null;
             const Icon = iconMap[link.icon as keyof typeof iconMap];

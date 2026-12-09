@@ -14,7 +14,7 @@ export function Projects() {
   const uiLabels = getUiLabels();
 
   return (
-    <section id="projects" className="section-shell scroll-mt-24 border-y border-white/6 py-14 sm:py-24 lg:py-32">
+    <section id="projects" className="section-shell scroll-mt-24 border-y border-ink/6 py-14 sm:py-24 lg:py-32">
       <Container>
         <Reveal>
           <SectionHeading label={copy.sectionLabel} heading={copy.heading} />

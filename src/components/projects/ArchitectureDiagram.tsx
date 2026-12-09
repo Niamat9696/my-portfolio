@@ -11,7 +11,7 @@ const layers = [
 /** Responsive system-flow summary matching the project case-study design language. */
 export function ArchitectureDiagram() {
   return (
-    <div className="surface-grid overflow-hidden rounded-2xl border border-white/8 bg-background/45 p-4 sm:p-6">
+    <div className="surface-grid overflow-hidden rounded-2xl border border-ink/8 bg-background/45 p-4 sm:p-6">
       <div className="flex flex-col items-stretch gap-2 lg:flex-row lg:items-center">
         {layers.map(({ label, icon: Icon }, index) => (
           <div key={label} className="contents">

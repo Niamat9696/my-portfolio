@@ -162,7 +162,7 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
   }
 
   const fieldClasses =
-    "mt-2 w-full rounded-xl border border-white/10 bg-background/60 px-3.5 py-3 text-base text-foreground sm:px-4 sm:text-sm placeholder:text-foreground-secondary/50 transition-colors duration-200 focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/25";
+    "mt-2 w-full rounded-xl border border-ink/10 bg-background/60 px-3.5 py-3 text-base text-foreground sm:px-4 sm:text-sm placeholder:text-foreground-secondary/50 transition-colors duration-200 focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/25";
   const labelClasses = "font-mono text-[11px] uppercase tracking-[0.14em] text-foreground-secondary";
   const requiredMark = (
     <span className="ml-0.5 text-red-300" aria-hidden="true">*</span>
@@ -189,7 +189,7 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
   return (
     <section id="contact" className="scroll-mt-24 py-14 sm:px-4 sm:py-24 lg:py-32">
       <Container>
-        <div className="surface-grid relative mx-auto overflow-hidden rounded-3xl border border-white/10 bg-card/65 px-4 py-7 shadow-[0_40px_100px_-55px_rgba(59,130,246,0.6)] sm:rounded-[2rem] sm:p-10 lg:p-14">
+        <div className="surface-grid relative mx-auto overflow-hidden rounded-3xl border border-ink/10 bg-card/65 px-4 py-7 shadow-[0_40px_100px_-55px_rgba(59,130,246,0.6)] sm:rounded-[2rem] sm:p-10 lg:p-14">
           <div className="absolute left-1/2 top-0 h-56 w-96 -translate-x-1/2 rounded-full bg-primary/10 blur-[90px]" aria-hidden="true" />
 
           <div className="relative grid gap-8 sm:gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
@@ -208,7 +208,7 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
                 {infoItems.map(({ key, icon: Icon, label, value, href }) => {
                   const inner = (
                     <>
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/8 bg-white/[0.03]">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-ink/8 bg-ink/[0.03]">
                         <Icon className="icon-gradient h-4 w-4" aria-hidden="true" />
                       </span>
                       <span className="min-w-0">
@@ -226,12 +226,12 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
                           href={href}
                           target={href.startsWith("http") ? "_blank" : undefined}
                           rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                          className="flex items-center gap-3 rounded-xl border border-white/8 bg-background/40 p-3 transition-colors duration-200 hover:border-accent/45"
+                          className="flex items-center gap-3 rounded-xl border border-ink/8 bg-background/40 p-3 transition-colors duration-200 hover:border-accent/45"
                         >
                           {inner}
                         </a>
                       ) : (
-                        <div className="flex items-center gap-3 rounded-xl border border-white/8 bg-background/40 p-3">
+                        <div className="flex items-center gap-3 rounded-xl border border-ink/8 bg-background/40 p-3">
                           {inner}
                         </div>
                       )}
@@ -258,7 +258,7 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={link.ariaLabel}
-                      className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 text-foreground-secondary transition-all duration-200 hover:-translate-y-px hover:border-accent/45 hover:text-accent"
+                      className="grid h-11 w-11 place-items-center rounded-xl border border-ink/10 text-foreground-secondary transition-all duration-200 hover:-translate-y-px hover:border-accent/45 hover:text-accent"
                     >
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </a>
@@ -292,8 +292,8 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
                         <span
                           className={`inline-flex min-h-9 items-center rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background ${
                             topicId === topic.id
-                              ? "bg-gradient-logo border-white/10 text-white"
-                              : "border-white/10 bg-white/[0.025] text-foreground-secondary hover:border-accent/45 hover:text-foreground"
+                              ? "bg-gradient-logo border-ink/10 text-white"
+                              : "border-ink/10 bg-ink/[0.025] text-foreground-secondary hover:border-accent/45 hover:text-foreground"
                           }`}
                         >
                           {topic.label}

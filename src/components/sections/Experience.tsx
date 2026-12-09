@@ -34,7 +34,7 @@ export function Experience() {
 
                 <article className="gradient-border gradient-border-spin overflow-hidden rounded-2xl bg-card/55">
                   {/* Terminal-style header bar */}
-                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-white/7 bg-white/[0.02] px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-foreground-secondary sm:px-7">
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-ink/7 bg-ink/[0.02] px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-foreground-secondary sm:px-7">
                     <span className="inline-flex items-center gap-2">
                       <span className="text-gradient-logo">{entry.isCurrent ? "HEAD" : "commit"}</span>
                       <span aria-hidden="true">/</span>
@@ -80,7 +80,7 @@ export function Experience() {
                     )}
 
                     {entry.technologies.length > 0 && (
-                      <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-white/7 pt-5">
+                      <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-ink/7 pt-5">
                         <span className="mr-1 font-mono text-[11px] uppercase tracking-wider text-foreground-secondary/70">
                           deps:
                         </span>

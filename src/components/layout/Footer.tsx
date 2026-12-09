@@ -9,7 +9,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/8 bg-background-secondary/30">
+    <footer className="border-t border-ink/8 bg-background-secondary/30">
       <div className="mx-auto flex max-w-320 flex-col items-center gap-5 px-5 py-10 text-center sm:px-7 lg:flex-row lg:justify-between lg:px-8 lg:text-left">
         <div className="flex items-center gap-4">
           {socialLinks.map((link) => (

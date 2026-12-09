@@ -16,7 +16,7 @@ export function Achievements() {
           <SectionHeading label={copy.sectionLabel} heading={copy.heading} />
         </Reveal>
 
-        <div className="mt-9 grid gap-px sm:mt-12 overflow-hidden rounded-2xl border border-white/8 bg-white/8 sm:grid-cols-2">
+        <div className="mt-9 grid gap-px sm:mt-12 overflow-hidden rounded-2xl border border-ink/8 bg-ink/8 sm:grid-cols-2">
           {items.map((achievement, index) => (
             <Reveal
               key={achievement.id}

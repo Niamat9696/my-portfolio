@@ -93,7 +93,7 @@ export function ImageSlider({ images, variant, label, labels, priority = false }
   const hasMany = stops.length > 1;
 
   const arrowClass =
-    "absolute top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-background/80 text-foreground shadow-lg backdrop-blur transition-opacity duration-200 hover:border-primary/50 disabled:pointer-events-none disabled:opacity-0 sm:flex";
+    "absolute top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-ink/15 bg-background/80 text-foreground shadow-lg backdrop-blur transition-opacity duration-200 hover:border-primary/50 disabled:pointer-events-none disabled:opacity-0 sm:flex";
 
   return (
     <div role="region" aria-roledescription="carousel" aria-label={label} className="relative">
@@ -114,7 +114,7 @@ export function ImageSlider({ images, variant, label, labels, priority = false }
               className={
                 isWeb
                   ? "relative aspect-16/10 w-full shrink-0 snap-start"
-                  : "shrink-0 snap-start overflow-hidden rounded-[1.25rem] border border-white/10 bg-background-secondary"
+                  : "shrink-0 snap-start overflow-hidden rounded-[1.25rem] border border-ink/10 bg-background-secondary"
               }
             >
               {isWeb ? (
@@ -179,7 +179,7 @@ export function ImageSlider({ images, variant, label, labels, priority = false }
             >
               <span
                 className={`block h-1.5 rounded-full transition-all duration-300 ${
-                  index === active ? "w-6 bg-primary" : "w-1.5 bg-white/25 group-hover/dot:bg-white/50"
+                  index === active ? "w-6 bg-primary" : "w-1.5 bg-ink/25 group-hover/dot:bg-ink/50"
                 }`}
               />
             </button>

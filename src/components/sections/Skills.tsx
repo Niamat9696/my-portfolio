@@ -18,9 +18,9 @@ const iconMap = {
 
 function MarqueeChip({ label }: { label: string }) {
   return (
-    <span className="inline-flex shrink-0 items-center gap-3 rounded-xl border border-white/8 bg-card/60 py-2 pl-2 pr-4 text-sm font-medium text-foreground transition-colors duration-200 hover:border-accent/45">
+    <span className="inline-flex shrink-0 items-center gap-3 rounded-xl border border-ink/8 bg-card/60 py-2 pl-2 pr-4 text-sm font-medium text-foreground transition-colors duration-200 hover:border-accent/45">
       <span
-        className="grid h-8 w-8 place-items-center rounded-lg border border-white/8 bg-white/[0.03] font-mono text-xs font-semibold text-gradient-logo"
+        className="grid h-8 w-8 place-items-center rounded-lg border border-ink/8 bg-ink/[0.03] font-mono text-xs font-semibold text-gradient-logo"
         aria-hidden="true"
       >
         {label.charAt(0).toUpperCase()}
@@ -58,7 +58,7 @@ export function Skills() {
   const rowB = allTech.slice(half);
 
   return (
-    <section id="skills" className="section-shell scroll-mt-24 border-y border-white/6 py-14 sm:py-24 lg:py-32">
+    <section id="skills" className="section-shell scroll-mt-24 border-y border-ink/6 py-14 sm:py-24 lg:py-32">
       <Container>
         <Reveal>
           <SectionHeading label={copy.sectionLabel} heading={copy.heading} />
@@ -83,7 +83,7 @@ export function Skills() {
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/8 bg-white/[0.03] icon-gradient transition-[filter] group-hover:brightness-125">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-ink/8 bg-ink/[0.03] icon-gradient transition-[filter] group-hover:brightness-125">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
