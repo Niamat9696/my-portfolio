@@ -24,7 +24,18 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+/** Screenshot of the hero section, shared as the social preview image. */
+const OG_IMAGE = {
+  url: "/og/home.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Niamat Ullah — Senior Full-Stack Developer portfolio",
+  type: "image/jpeg",
+};
+
 export const metadata: Metadata = {
+  // Relative URLs below (canonical, og:url, images) resolve against this,
+  // including the GitHub Pages sub-path.
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
@@ -37,14 +48,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    url: SITE_URL,
+    url: "/",
     siteName: SITE_NAME,
     type: "website",
+    locale: "en_US",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    images: [{ url: OG_IMAGE.url, alt: OG_IMAGE.alt }],
   },
 };
 

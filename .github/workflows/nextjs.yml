@@ -77,6 +77,8 @@ jobs:
       - name: Build with Next.js
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Absolute site URL (origin + base path) for canonical, sitemap and og:/twitter: tags.
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
           # Public Web3Forms key for the contact form (Settings → Secrets and variables → Actions → Variables).
           NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ vars.WEB3FORMS_ACCESS_KEY }}
         run: ${{ steps.detect-package-manager.outputs.runner }} next build

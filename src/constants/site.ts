@@ -1,9 +1,12 @@
 /**
- * Production domain. Set NEXT_PUBLIC_SITE_URL when a real domain is
- * registered — canonical URLs, sitemap, robots.txt, and Open Graph metadata
- * all read from this constant.
+ * Public URL of the deployed site, including the GitHub Pages sub-path.
+ * Canonical URLs, sitemap, robots.txt and the absolute og:/twitter: URLs all
+ * read from this. The Pages workflow sets NEXT_PUBLIC_SITE_URL; point it at a
+ * custom domain once one is registered.
  */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://niamatullah.dev";
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://niamat9696.github.io/my-portfolio"
+).replace(/\/$/, "");
 
 /** File name and site-relative path of the generated CV (see `src/app/Niamat_Ullah_Resume.pdf/route.ts`). */
 export const CV_FILENAME = "Niamat_Ullah_Resume.pdf";
