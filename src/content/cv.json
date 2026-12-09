@@ -1,7 +1,7 @@
 {
   "headline": "NestJS • React • Next.js • TypeScript • PostgreSQL • MongoDB",
   "availability": "Open to Remote",
-  "portfolioUrl": "https://niamat9696.github.io/my-portfolio/",
+  "portfolioUrl": "https://niamat9696.github.io/",
   "summary": "Full-stack developer with **5+ years** of experience shipping production SaaS platforms, enterprise ERP systems, multi-sided marketplaces, and AI-powered features end to end — from database design and secure APIs to polished dashboards, mobile-app backends, and Linux deployments. Specialist in **NestJS, React/Next.js, TypeScript, PostgreSQL and MongoDB**, with deep hands-on experience in **multi-tenant architecture, RBAC, JWT/OAuth authentication**, payments, and LLM integrations. Progressed from developer to **Team Lead and Director**, and has delivered 10+ projects across the full lifecycle. An **AI-augmented engineer** who uses Claude Code and Claude.ai daily — with custom-built skills and project context — to write, review, and test code faster while keeping quality high. Has shipped multiple platforms that are **live in production today**, spanning admin, vendor, logistics, teacher, driver, and customer apps.",
   "skills": [
     { "label": "Frontend", "text": "React.js, Next.js, TypeScript, JavaScript (ES6+), Tailwind CSS, Material UI (MUI), Context API, responsive and component-driven UI" },

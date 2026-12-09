@@ -5,7 +5,7 @@
  * custom domain once one is registered.
  */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://niamat9696.github.io/my-portfolio"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://niamat9696.github.io"
 ).replace(/\/$/, "");
 
 /** File name and site-relative path of the generated CV (see `src/app/Niamat_Ullah_Resume.pdf/route.ts`). */
