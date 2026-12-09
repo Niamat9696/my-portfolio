@@ -44,7 +44,7 @@ export function Hero({ hero, personal, socialLinks, uiLabels }: HeroProps) {
   const child = prefersReducedMotion ? noopVariants : itemMotion;
 
   return (
-    <section id="hero" className="relative flex min-h-[95svh] scroll-mt-24 items-center overflow-hidden pb-16 pt-28 lg:pb-20 lg:pt-32">
+    <section id="hero" className="relative flex min-h-[95svh] scroll-mt-24 items-center overflow-hidden pb-10 pt-28 sm:pb-16 lg:pb-20 lg:pt-32">
       <div className="absolute inset-x-0 top-20 mx-auto h-px max-w-320 hairline-gradient" aria-hidden="true" />
       <Container>
       <motion.div className="grid items-center gap-14 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16" variants={container} initial="hidden" animate="show">

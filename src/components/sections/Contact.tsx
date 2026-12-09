@@ -162,7 +162,7 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
   }
 
   const fieldClasses =
-    "mt-2 w-full rounded-xl border border-white/10 bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-foreground-secondary/50 transition-colors duration-200 focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/25";
+    "mt-2 w-full rounded-xl border border-white/10 bg-background/60 px-3.5 py-3 text-base text-foreground sm:px-4 sm:text-sm placeholder:text-foreground-secondary/50 transition-colors duration-200 focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/25";
   const labelClasses = "font-mono text-[11px] uppercase tracking-[0.14em] text-foreground-secondary";
   const requiredMark = (
     <span className="ml-0.5 text-red-300" aria-hidden="true">*</span>
@@ -187,12 +187,12 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
   }
 
   return (
-    <section id="contact" className="scroll-mt-24 px-2 py-24 sm:px-4 sm:py-32">
+    <section id="contact" className="scroll-mt-24 py-14 sm:px-4 sm:py-24 lg:py-32">
       <Container>
-        <div className="surface-grid relative mx-auto overflow-hidden rounded-[2rem] border border-white/10 bg-card/65 p-6 shadow-[0_40px_100px_-55px_rgba(59,130,246,0.6)] sm:p-10 lg:p-14">
+        <div className="surface-grid relative mx-auto overflow-hidden rounded-3xl border border-white/10 bg-card/65 px-4 py-7 shadow-[0_40px_100px_-55px_rgba(59,130,246,0.6)] sm:rounded-[2rem] sm:p-10 lg:p-14">
           <div className="absolute left-1/2 top-0 h-56 w-96 -translate-x-1/2 rounded-full bg-primary/10 blur-[90px]" aria-hidden="true" />
 
-          <div className="relative grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          <div className="relative grid gap-8 sm:gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-gradient-logo">
                 {contact.sectionLabel}
@@ -270,7 +270,7 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="gradient-border rounded-2xl bg-background/50 p-5 backdrop-blur-sm sm:p-7"
+              className="gradient-border rounded-2xl bg-background/50 p-4 backdrop-blur-sm sm:p-7"
             >
               {contact.topics.length > 0 && (
                 <fieldset className="mb-6">
@@ -341,11 +341,11 @@ export function Contact({ contact, personal, socialLinks }: ContactProps) {
                 <label htmlFor="contact-website">Leave this empty</label>
                 <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
               </div>
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                <p className="max-w-[28ch] text-xs leading-5 text-foreground-secondary/70">
+              <div className="mt-6 flex flex-col-reverse gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                <p className="text-center text-xs leading-5 text-foreground-secondary/70 sm:max-w-[28ch] sm:text-left">
                   {canSendDirectly ? contact.formNote : contact.fallbackFormNote}
                 </p>
-                <Button type="submit" variant="primary" disabled={status === "sending"} aria-busy={status === "sending"}>
+                <Button type="submit" variant="primary" disabled={status === "sending"} aria-busy={status === "sending"} className="w-full sm:w-auto">
                   {status === "sending" ? (
                     <>
                       {contact.sendingLabel}

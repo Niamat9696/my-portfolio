@@ -10,13 +10,13 @@ export function About() {
   const process = getProcess();
 
   return (
-    <section id="about" className="scroll-mt-24 py-24 sm:py-32">
+    <section id="about" className="scroll-mt-24 py-14 sm:py-24 lg:py-32">
       <Container>
         <Reveal>
           <SectionHeading label={about.sectionLabel} heading={about.heading} />
         </Reveal>
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
+        <div className="mt-10 grid gap-10 sm:mt-14 sm:gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
           <Reveal delay={0.1} className="lg:pl-12">
             {about.paragraphs[0] && (
               <div className="relative border-l-2 border-primary pl-5 sm:pl-7">

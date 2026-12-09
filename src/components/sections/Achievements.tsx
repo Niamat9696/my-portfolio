@@ -10,13 +10,13 @@ export function Achievements() {
   const copy = getAchievementsSectionCopy();
 
   return (
-    <section id="achievements" className="scroll-mt-24 py-24 sm:py-32">
+    <section id="achievements" className="scroll-mt-24 py-14 sm:py-24 lg:py-32">
       <Container>
         <Reveal>
           <SectionHeading label={copy.sectionLabel} heading={copy.heading} />
         </Reveal>
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/8 bg-white/8 sm:grid-cols-2">
+        <div className="mt-9 grid gap-px sm:mt-12 overflow-hidden rounded-2xl border border-white/8 bg-white/8 sm:grid-cols-2">
           {items.map((achievement, index) => (
             <Reveal
               key={achievement.id}

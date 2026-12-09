@@ -14,7 +14,7 @@ export function Projects() {
   const uiLabels = getUiLabels();
 
   return (
-    <section id="projects" className="section-shell scroll-mt-24 border-y border-white/6 py-24 sm:py-32">
+    <section id="projects" className="section-shell scroll-mt-24 border-y border-white/6 py-14 sm:py-24 lg:py-32">
       <Container>
         <Reveal>
           <SectionHeading label={copy.sectionLabel} heading={copy.heading} />
@@ -30,7 +30,7 @@ export function Projects() {
       </div>
 
       {others.length > 0 && (
-        <Container className="mt-16 sm:mt-20">
+        <Container className="mt-12 sm:mt-20">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground-secondary">More projects</p>
           </Reveal>

@@ -58,20 +58,20 @@ export function Skills() {
   const rowB = allTech.slice(half);
 
   return (
-    <section id="skills" className="section-shell scroll-mt-24 border-y border-white/6 py-24 sm:py-32">
+    <section id="skills" className="section-shell scroll-mt-24 border-y border-white/6 py-14 sm:py-24 lg:py-32">
       <Container>
         <Reveal>
           <SectionHeading label={copy.sectionLabel} heading={copy.heading} />
         </Reveal>
       </Container>
 
-      <Reveal className="mt-12 space-y-3">
+      <Reveal className="mt-9 space-y-3 sm:mt-12">
         <MarqueeRow items={rowA} />
         {rowB.length > 0 && <MarqueeRow items={rowB} reverse />}
       </Reveal>
 
       <Container>
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
           {groups.map((group, index) => {
             const Icon = iconMap[group.id as keyof typeof iconMap] ?? Code2;
             return (

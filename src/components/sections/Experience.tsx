@@ -12,13 +12,13 @@ export function Experience() {
   const uiLabels = getUiLabels();
 
   return (
-    <section id="experience" className="scroll-mt-24 py-24 sm:py-32">
+    <section id="experience" className="scroll-mt-24 py-14 sm:py-24 lg:py-32">
       <Container>
         <Reveal>
           <SectionHeading label={copy.sectionLabel} heading={copy.heading} />
         </Reveal>
 
-        <div className="relative mt-14 space-y-10 before:absolute before:bottom-6 before:left-[11px] before:top-6 before:w-px before:bg-linear-to-b before:from-violet before:via-primary/40 before:to-transparent sm:space-y-12">
+        <div className="relative mt-10 space-y-8 sm:mt-14 before:absolute before:bottom-6 before:left-[11px] before:top-6 before:w-px before:bg-linear-to-b before:from-violet before:via-primary/40 before:to-transparent sm:space-y-12">
           {entries.map((entry, index) => {
             const dateRange = formatDateRange(
               entry.startDate,
